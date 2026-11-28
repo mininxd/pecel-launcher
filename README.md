@@ -77,9 +77,7 @@ The settings screen follows the Pixel launcher item for item, plus an About page
 
 ## Install
 
-1. Download the APK from the latest [release](https://github.com/mininxd/pecel-launcher/releases/latest),
-   or the newest test build from the [nightly](https://github.com/mininxd/pecel-launcher/releases/tag/nightly)
-   pre-release.
+1. Download the APK from the latest [release](https://github.com/mininxd/pecel-launcher/releases/latest).
 2. Open the APK on your phone and allow installs from that source if Android asks.
 3. Press the home button and choose **pecel launcher**, then tap **Always**. You can change it
    later in *Settings → Apps → Default apps → Home app*.
