@@ -39,6 +39,8 @@ settings app, no icon packs and no gesture editor: what you see is what you get.
 - Pixel style grid, page dots, widgets with rounded corners and the Material You long-press
   menu with **Wallpaper & style**, **Widgets** and **Home settings**.
 - Notification dots and app shortcuts.
+- **App grid** choice (5×5, 4×5, 4×4, 3×3, 2×2) in the system *Wallpaper & style* app, where
+  the phone has one.
 
 ### App drawer
 - Swipe up for an alphabetical app list with a search bar on top and a suggested apps row.

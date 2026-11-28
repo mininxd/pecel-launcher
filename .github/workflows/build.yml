@@ -54,6 +54,21 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
+          name: pecel launcher ${{ github.ref_name == 'v1.0' && '1.0' || github.ref_name }}
+          draft: false
+          prerelease: false
+          body: |
+            pecel launcher 1.0 is the first release of a simple, Pixel-style home screen for any
+            Android phone (Android 8.0 or newer), built on AOSP Launcher3.
+
+            - At a Glance with the date, local weather, battery and now playing
+            - Dock search bar and an alphabetical app drawer with on-device search
+            - Home settings that follow the Pixel launcher, plus an About page
+            - App grid choice (5x5, 4x5, 4x4, 3x3, 2x2) in Wallpaper & style
+            - Material You colors and themed icons
+
+            Download `pecel-launcher-v1.0.apk`, install it, then choose pecel launcher as your
+            home app. `SHA256SUMS.txt` lists the checksum of the APK.
           files: |
             artifacts/pecel-launcher-v1.0.apk
             artifacts/SHA256SUMS.txt

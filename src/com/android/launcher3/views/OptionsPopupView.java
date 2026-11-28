@@ -267,7 +267,30 @@ public class OptionsPopupView<T extends Context & ActivityContext> extends Arrow
         } else {
             intent.putExtra(EXTRA_WALLPAPER_FLAVOR, "focus_wallpaper");
         }
+        // Open the system Wallpaper & style picker directly (it also hosts the App grid
+        // option) instead of showing an app chooser.
+        android.content.ComponentName picker = findStylePicker(launcher);
+        if (picker != null) {
+            intent.setComponent(picker);
+        }
         return launcher.startActivitySafely(v, intent, placeholderInfo(intent)) != null;
+    }
+
+    @androidx.annotation.Nullable
+    private static android.content.ComponentName findStylePicker(Context context) {
+        String[] packages = {
+                context.getString(R.string.wallpaper_picker_package_alt),
+                context.getString(R.string.wallpaper_picker_package)};
+        for (String pkg : packages) {
+            if (pkg == null || pkg.isEmpty()) continue;
+            android.content.ComponentName cn = new android.content.ComponentName(pkg,
+                    "com.android.customization.picker.CustomizationPickerActivity");
+            Intent probe = new Intent(Intent.ACTION_SET_WALLPAPER).setComponent(cn);
+            if (context.getPackageManager().resolveActivity(probe, 0) != null) {
+                return cn;
+            }
+        }
+        return null;
     }
 
     private static boolean toggleHomeScreenLock(View v) {
