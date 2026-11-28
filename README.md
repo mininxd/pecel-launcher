@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/icon.png" width="112" alt="pecel launcher icon" />
+<img src="docs/logo.svg" width="112" alt="pecel launcher icon" />
 
 # pecel launcher
 
 **A clean, Pixel-style home screen for every Android phone.**
 
-![Version](https://img.shields.io/badge/version-1.0-2E7D4F)
+![Version](https://img.shields.io/badge/version-1.0-4A89F4)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Base](https://img.shields.io/badge/based%20on-AOSP%20Launcher3-5C6BC0)
 

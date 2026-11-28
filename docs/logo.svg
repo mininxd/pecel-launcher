@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Main Google-style blue gradient -->
+    <linearGradient id="bgBlue" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#508EF6"/>
+      <stop offset="50%" stop-color="#4A89F4"/>
+      <stop offset="100%" stop-color="#4383F1"/>
+    </linearGradient>
+
+    <!-- Subtle top highlight and bottom depth -->
+    <linearGradient id="rimLight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="10%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="90%" stop-color="#0D2A6B" stop-opacity="0.0"/>
+      <stop offset="100%" stop-color="#0D2A6B" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- 45-degree Material long shadow gradient (clipped cleanly inside white ring) -->
+    <linearGradient id="longShadowGrad" x1="322.08" y1="167.92" x2="507.08" y2="352.92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D2C6E" stop-opacity="0.15"/>
+      <stop offset="60%" stop-color="#0D2C6E" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0D2C6E" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <!-- Soft drop shadow directly under letter P -->
+    <filter id="letterShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#0B245C" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Clip long shadow cleanly inside the white ring -->
+    <clipPath id="innerCircleClip">
+      <circle cx="256" cy="256" r="187"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Blue Circle -->
+  <circle cx="256" cy="256" r="236" fill="url(#bgBlue)"/>
+  <circle cx="256" cy="256" r="236" fill="url(#rimLight)"/>
+
+  <!-- 45-degree Material Long Shadow -->
+  <g clip-path="url(#innerCircleClip)">
+    <path d="M 322.08 167.92 L 642.08 487.92 L 508.00 684.00 L 188.00 364.00 L 188.00 148.00 L 274.00 148.00 A 68.00 68.00 0 0 1 322.08 167.92 Z" fill="url(#longShadowGrad)"/>
+  </g>
+
+  <!-- White Inner Ring -->
+  <circle cx="256" cy="256" r="195" fill="none" stroke="#FFFFFF" stroke-width="16.5"/>
+
+  <!-- Geometric Bold Letter P (pure vector path) -->
+  <path d="M 188.00 148.00 L 274.00 148.00 A 68.00 68.00 0 0 1 274.00 284.00 L 229.00 284.00 L 229.00 364.00 L 188.00 364.00 Z M 229.00 189.00 L 229.00 243.00 L 274.00 243.00 A 27.00 27.00 0 0 0 274.00 189.00 Z" fill="#FAFAFA" fill-rule="evenodd" filter="url(#letterShadow)"/>
+</svg>
