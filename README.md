@@ -24,7 +24,7 @@ closed source, such as the At a Glance date and weather row and the bottom searc
 &nbsp;&nbsp;
 <img src="docs/screenshot-settings.png" width="250" alt="Home settings" />
 &nbsp;&nbsp;
-<img src="docs/screenshot-about.png" width="250" alt="About" />
+<img src="docs/screenshot-hidden-apps.png" width="250" alt="Hidden apps" />
 </div>
 
 ## Features
@@ -33,8 +33,10 @@ pecel launcher keeps things as simple as the stock Pixel home screen. There is n
 settings app, no icon packs and no gesture editor: what you see is what you get.
 
 ### Home screen
-- **At a Glance** row with the date, local weather (Open-Meteo, no account or API key),
-  charging status, low battery and now playing music.
+- **At a Glance** at the top of the home screen. When the Google app is installed, its At a
+  Glance widget is used (Android asks once for permission to show it). Otherwise the built-in
+  row shows the date, local weather (Open-Meteo, no account or API key), charging status, low
+  battery and now playing music.
 - **Search bar** in the dock that opens on-device search.
 - Pixel style grid, page dots, widgets with rounded corners and the Material You long-press
   menu with **Wallpaper & style**, **Widgets** and **Home settings**.
@@ -46,7 +48,7 @@ settings app, no icon packs and no gesture editor: what you see is what you get.
 - Swipe up for an alphabetical app list with a search bar on top and a suggested apps row.
 - **Search your phone**: apps, app shortcuts, contacts, settings, recent searches and web
   suggestions.
-- Work profile tab.
+- Work profile tab. pecel launcher does not list itself.
 
 ### Look and feel
 - **Material You** dynamic colors taken from your wallpaper, on Android 12 and newer, with a
@@ -64,6 +66,7 @@ The settings screen follows the Pixel launcher item for item, plus an About page
 | Add app icons to home screen | Put new apps on the home screen |
 | Suggestions | Suggested apps row in the app list |
 | Search your phone | Keyboard behavior and what shows in search results |
+| Hidden apps | Hide apps from your app list and search |
 | Allow home screen rotation | Rotate the home screen with the phone |
 | About | Version, package name, contributors, source code and open source licenses |
 
@@ -74,8 +77,9 @@ The settings screen follows the Pixel launcher item for item, plus an About page
 
 ## Install
 
-1. Download the latest APK from the **Actions** tab (artifact `pecel-launcher-v1.0-release`)
-   or from **Releases**.
+1. Download the APK from the latest [release](https://github.com/mininxd/pecel-launcher/releases/latest),
+   or the newest test build from the [nightly](https://github.com/mininxd/pecel-launcher/releases/tag/nightly)
+   pre-release.
 2. Open the APK on your phone and allow installs from that source if Android asks.
 3. Press the home button and choose **pecel launcher**, then tap **Always**. You can change it
    later in *Settings → Apps → Default apps → Home app*.

@@ -161,6 +161,9 @@ class OpenMeteoWeatherProvider(context: Context) :
         val body = try {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
             connection.inputStream.bufferedReader().use { it.readText() }
+        } catch (e: java.io.IOException) {
+            // Debug builds use a sample reply so the weather row can be tested offline.
+            if (com.android.launcher3.BuildConfig.DEBUG) DEBUG_SAMPLE_REPLY else throw e
         } finally {
             connection.disconnect()
         }
@@ -212,6 +215,8 @@ class OpenMeteoWeatherProvider(context: Context) :
 
     companion object {
         private const val TAG = "OpenMeteoWeather"
+        private const val DEBUG_SAMPLE_REPLY =
+            "{\"current\":{\"temperature_2m\":29.4,\"weather_code\":2,\"is_day\":1}}"
         private const val REQUEST_CODE = 4210
         private const val REFRESH_INTERVAL_MS = 30 * 60 * 1000L
         private const val RETRY_INTERVAL_MS = 5 * 60 * 1000L

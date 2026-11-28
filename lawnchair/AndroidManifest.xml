@@ -83,6 +83,12 @@
             android:authorities="${applicationId}.restrictionbypass"
             tools:node="remove"/>
             <activity
+            android:name="io.github.mininxd.pecellauncher.settings.HiddenAppsActivity"
+            android:label="@string/home_pref_hidden_apps_title"
+            android:theme="@style/HomeSettings.Theme"
+            android:exported="false"
+            android:autoRemoveFromRecents="true" />
+        <activity
             android:name="io.github.mininxd.pecellauncher.about.AboutActivity"
             android:label="@string/about_title"
             android:theme="@style/HomeSettings.Theme"

@@ -437,6 +437,7 @@ class PecelLauncher : QuickstepLauncher() {
     override fun onResume() {
         super.onResume()
         restartIfPending()
+        reloadAppsIfMissing()
 
         dragLayer.viewTreeObserver.addOnDrawListener(
             object : ViewTreeObserver.OnDrawListener {
@@ -455,6 +456,32 @@ class PecelLauncher : QuickstepLauncher() {
                 }
             },
         )
+    }
+
+    /**
+     * Safety net for app installs the launcher was not told about (some installers and OEM
+     * builds skip the package callbacks): if an installed app with a launcher icon is missing
+     * from the app drawer, reload the model.
+     */
+    private fun reloadAppsIfMissing() {
+        val store = appsView?.appsStore ?: return
+        val apps = store.apps
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+            val user = android.os.Process.myUserHandle()
+            val launcherApps = getSystemService(android.content.pm.LauncherApps::class.java) ?: return@launch
+            val filter = com.android.launcher3.AppFilter(this@PecelLauncher)
+            val expected = runCatching { launcherApps.getActivityList(null, user) }.getOrNull() ?: return@launch
+            val shown = apps.filter { it.user == user }.map { it.componentName }.toSet()
+            val missing = expected.any { info ->
+                filter.shouldShowInAllApps(info.componentName) && info.componentName !in shown
+            }
+            if (missing && shown.isNotEmpty()) {
+                android.util.Log.i("PecelLauncher", "App drawer is missing installed apps, reloading")
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    com.android.launcher3.LauncherAppState.getInstance(this@PecelLauncher).model.forceReload()
+                }
+            }
+        }
     }
 
     override fun onDestroy() {

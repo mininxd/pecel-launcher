@@ -677,14 +677,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
         CellLayout firstPage = insertNewWorkspaceScreen(Workspace.FIRST_SCREEN_ID, getChildCount());
         // Always add a QSB on the first screen.
         if (mFirstPagePinnedItem == null) {
-            SmartspaceMode smartspaceMode = PreferenceExtensionsKt
-                    .firstBlocking(mPreferenceManager2.getSmartspaceMode());
-            if (!smartspaceMode.isAvailable(this.mLauncher)) {
-                // The current smartspace mode is not available,
-                // setting the smartspace mode to one that is always available
-                smartspaceMode = LawnchairSmartspace.INSTANCE;
-                PreferenceExtensionsKt.setBlocking(mPreferenceManager2.getSmartspaceMode(), smartspaceMode);
-            }
+            SmartspaceMode smartspaceMode = SmartspaceMode.preferred(this.mLauncher);
             // In transposed layout, we add the QSB in the Grid. As workspace does not touch
             // the
             // edges, we do not need a full width QSB.

@@ -248,7 +248,7 @@ class SearchTargetFactory(
     ): SearchTargetCompat {
         val id = "browser:$query:$providerName"
         val browserIntent = Intent(Intent.ACTION_VIEW, searchUrl.toUri())
-        val title = context.getString(R.string.all_apps_search_on_web_message, providerName)
+        val title = context.getString(R.string.all_apps_search_on_web_general)
 
         val icon = Icon.createWithResource(context, providerIconRes).apply {
             if (tintIcon) {

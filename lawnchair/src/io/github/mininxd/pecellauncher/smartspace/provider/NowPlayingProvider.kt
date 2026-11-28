@@ -26,6 +26,7 @@ class NowPlayingProvider(context: Context) :
     private val defaultIcon = Icon.createWithResource(context, R.drawable.ic_music_note)
 
     override val internalTargets = callbackFlow {
+        trySend(emptyList())
         val mediaListener = MediaListener(context) {
             trySend(listOfNotNull(getSmartspaceTarget(it)))
         }

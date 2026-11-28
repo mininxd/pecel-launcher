@@ -112,6 +112,12 @@
         </PreferenceCategory>
     </androidx.preference.PreferenceScreen>
 
+    <Preference
+        android:key="pref_hidden_apps"
+        android:title="@string/home_pref_hidden_apps_title"
+        android:summary="@string/home_pref_hidden_apps_desc"
+        android:persistent="false" />
+
     <SwitchPreference
         android:key="pref_allowRotation"
         android:title="@string/allow_rotation_title"

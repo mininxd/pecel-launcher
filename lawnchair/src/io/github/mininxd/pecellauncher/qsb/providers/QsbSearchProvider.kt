@@ -166,10 +166,8 @@ sealed class QsbSearchProvider(
             }
 
             // Return the best default option if the config.xml value is invalid
-            return values()
-                .filterNot { it == AppSearch }
-                .firstOrNull { LawnQsbLayout.resolveIntent(context, it.createSearchIntent()) }
-                ?: AppSearch
+            // Use the phone's Google search app when it has one, otherwise on-device search.
+            return if (LawnQsbLayout.resolveIntent(context, Google.createSearchIntent())) Google else AppSearch
         }
     }
 }

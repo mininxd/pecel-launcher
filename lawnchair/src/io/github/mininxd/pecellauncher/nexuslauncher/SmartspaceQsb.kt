@@ -23,18 +23,20 @@ class SmartspaceQsb @JvmOverloads constructor(context: Context, attrs: Attribute
         }
 
         @SuppressLint("NewApi")
-        override fun getSearchWidgetProvider(): AppWidgetProviderInfo? {
-            for (info in AppWidgetManager.getInstance(context)
-                .getInstalledProvidersForPackage(WIDGET_PACKAGE_NAME, Process.myUserHandle())) {
-                if (WIDGET_CLASS_NAME == info.provider.className) {
-                    return info
-                }
-            }
-            return null
-        }
+        override fun getSearchWidgetProvider(): AppWidgetProviderInfo? = findWidgetProvider(context)
 
         override fun getDefaultView(container: ViewGroup, showSetupIcon: Boolean): View {
-            return getDateView(container)
+            if (showSetupIcon) {
+                // Ask once for permission to show the system At a Glance widget.
+                val prefs = com.android.launcher3.LauncherPrefs.getPrefs(container.context)
+                if (!prefs.getBoolean(KEY_BIND_ASKED, false)) {
+                    prefs.edit().putBoolean(KEY_BIND_ASKED, true).apply()
+                    requestQsbCreate()
+                }
+            }
+            // Until the widget is bound, show the built-in At a Glance row.
+            return LayoutInflater.from(container.context)
+                .inflate(R.layout.smartspace_container, container, false)
         }
 
         override fun createBindOptions(): Bundle {
@@ -46,6 +48,7 @@ class SmartspaceQsb @JvmOverloads constructor(context: Context, attrs: Attribute
 
         companion object {
             private const val SMART_SPACE_WIDGET_HOST_ID = 1027
+            private const val KEY_BIND_ASKED = "smartspace_widget_bind_asked"
         }
 
         init {
@@ -57,6 +60,14 @@ class SmartspaceQsb @JvmOverloads constructor(context: Context, attrs: Attribute
         const val WIDGET_PACKAGE_NAME = "com.google.android.googlequicksearchbox"
         private const val WIDGET_CLASS_NAME =
             "com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider"
+
+        @SuppressLint("NewApi")
+        @JvmStatic
+        fun findWidgetProvider(context: Context): AppWidgetProviderInfo? = runCatching {
+            AppWidgetManager.getInstance(context)
+                .getInstalledProvidersForPackage(WIDGET_PACKAGE_NAME, Process.myUserHandle())
+                .firstOrNull { it.provider.className == WIDGET_CLASS_NAME }
+        }.getOrNull()
 
         fun getDateView(parent: ViewGroup): View {
             return LayoutInflater.from(parent.context)

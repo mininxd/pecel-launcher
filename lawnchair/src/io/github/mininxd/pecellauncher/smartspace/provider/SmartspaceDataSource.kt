@@ -42,8 +42,9 @@ sealed class SmartspaceDataSource(
                     ),
                 )
             } else {
+                // Keep the row alive: one broken source must not blank At a Glance.
                 Log.d("SmartspaceDataSource", "data source errored", it)
-                enabledPref.set(false)
+                emit(State(targets = disabledTargets))
             }
         }
 
@@ -57,6 +58,9 @@ sealed class SmartspaceDataSource(
                 flowOf(State(targets = disabledTargets))
             }
         }
+        // Every source reports something right away, so the combined row (date first) is shown
+        // even while a source such as Now playing is still waiting for its first update.
+        .onStart { emit(State(targets = disabledTargets)) }
 
     open suspend fun requiresSetup(): Boolean = false
 

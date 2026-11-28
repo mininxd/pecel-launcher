@@ -25,4 +25,6 @@
     <string name="home_pref_search_pref_result_on_device_results_title">Device results</string>
     <string name="home_pref_search_pref_result_on_device_results_desc">History-based device results and suggestions</string>
     <string name="home_pref_add_icons_title">Add app icons to home screen</string>
+    <string name="home_pref_hidden_apps_title">Hidden apps</string>
+    <string name="home_pref_hidden_apps_desc">Hide apps from your app list and search</string>
 </resources>

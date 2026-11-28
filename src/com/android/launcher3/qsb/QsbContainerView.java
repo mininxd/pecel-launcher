@@ -329,7 +329,7 @@ public class QsbContainerView extends FrameLayout {
             return v;
         }
 
-        void requestQsbCreate() {
+        public void requestQsbCreate() {
             startActivityForResult(
                     new Intent(ACTION_APPWIDGET_BIND)
                             .putExtra(EXTRA_APPWIDGET_ID, mQsbWidgetHost.allocateAppWidgetId())

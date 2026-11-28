@@ -72,3 +72,20 @@ jobs:
           files: |
             artifacts/pecel-launcher-v1.0.apk
             artifacts/SHA256SUMS.txt
+
+      - name: Publish nightly build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp artifacts/pecel-launcher-v1.0.apk artifacts/pecel-launcher-nightly.apk
+          (cd artifacts && sha256sum pecel-launcher-nightly.apk > SHA256SUMS-nightly.txt)
+          gh release delete nightly --yes --cleanup-tag || true
+          gh release create nightly \
+            artifacts/pecel-launcher-nightly.apk \
+            artifacts/SHA256SUMS-nightly.txt \
+            --target "$GITHUB_SHA" \
+            --title "pecel launcher nightly" \
+            --prerelease \
+            --latest=false \
+            --notes "Test build of pecel launcher from the latest commit on main (${GITHUB_SHA::7}). It is replaced on every push. For the stable version, use the latest release."

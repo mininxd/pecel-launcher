@@ -76,6 +76,7 @@ object HomeSettingsBinder {
             }
             "pref_suggestions_all_apps" -> bindSwitch(preference, prefs.showSuggestedAppsInDrawer)
             "pref_search_show_keyboard" -> bindSwitch(preference, prefs.autoShowKeyboardInDrawer)
+            "pref_hidden_apps" -> preference.intent = Intent(activity, HiddenAppsActivity::class.java)
             "pref_about" -> preference.intent =
                 Intent(activity, io.github.mininxd.pecellauncher.about.AboutActivity::class.java)
         }
