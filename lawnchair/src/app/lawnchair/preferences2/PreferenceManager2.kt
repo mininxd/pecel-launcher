@@ -630,6 +630,11 @@ class PreferenceManager2 private constructor(private val context: Context) :
 
     val smartspaceAagWidget = preference(
         key = booleanPreferencesKey("enable_smartspace_aag_widget"),
+        defaultValue = false,
+    )
+
+    val smartspaceWeather = preference(
+        key = booleanPreferencesKey("enable_smartspace_open_meteo_weather"),
         defaultValue = true,
     )
 

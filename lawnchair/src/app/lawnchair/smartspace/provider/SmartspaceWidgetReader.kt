@@ -29,12 +29,13 @@ import kotlinx.coroutines.flow.map
 class SmartspaceWidgetReader(context: Context) :
     SmartspaceDataSource(
         context,
-        R.string.smartspace_weather,
+        R.string.smartspace_weather_widget_reader,
         { smartspaceAagWidget },
     ) {
     override val isAvailable: Boolean
 
-    override val disabledTargets = listOf(dummyTarget)
+    // The date card is provided by OpenMeteoWeatherProvider when this source is off.
+    override val disabledTargets = emptyList<SmartspaceTarget>()
     private val widget: HeadlessWidgetsManager.Widget?
     override val internalTargets: Flow<List<SmartspaceTarget>>
 

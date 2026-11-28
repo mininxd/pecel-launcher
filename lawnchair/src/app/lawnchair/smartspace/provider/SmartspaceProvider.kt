@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.shareIn
 class SmartspaceProvider private constructor(context: Context) : SafeCloseable {
 
     val dataSources = listOf(
+        OpenMeteoWeatherProvider(context),
         SmartspaceWidgetReader(context),
         BatteryStatusProvider(context),
         NowPlayingProvider(context),
