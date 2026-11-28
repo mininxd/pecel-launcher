@@ -197,28 +197,6 @@ fun About(
                 member = it,
             )
         }
-        preferenceGroupItems(
-            items = uiState.supportAndPr,
-            key = { _, it -> it.name },
-            isFirstChild = false,
-            heading = { stringResource(id = R.string.support_and_pr) },
-        ) { _, it ->
-            ContributorRow(
-                member = it,
-            )
-        }
-        preferenceGroupItems(
-            items = uiState.bottomLinks,
-            key = { _, it -> it.labelResId },
-            isFirstChild = false,
-            heading = { stringResource(id = R.string.community) },
-        ) { _, it ->
-            HorizontalLawnchairLink(
-                iconResId = it.iconResId,
-                label = stringResource(id = it.labelResId),
-                url = it.url,
-            )
-        }
         item {
             PreferenceGroupHeading(
                 stringResource(R.string.legal),
@@ -256,4 +234,4 @@ fun About(
     }
 }
 
-private const val PRIVACY_POLICY = "https://lawnchair.app/privacy_policy"
+private const val PRIVACY_POLICY = "https://github.com/mininxd/pecel-launcher#privacy"

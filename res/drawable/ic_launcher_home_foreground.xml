@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pecel launcher app icon. Copyright 2026 mininxd. Licensed under the Apache License, Version 2.0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.7" android:scaleY="0.7" android:pivotX="54" android:pivotY="56">
+    <path android:fillColor="#FFF8E7" android:fillType="evenOdd"
+        android:pathData="M54,30L81,51.5Q82,52.3 82,54L82,76Q82,82 76,82L32,82Q26,82 26,76L26,54Q26,52.3 27,51.5ZM54,74C45,67.5 45,56.5 54,47C63,56.5 63,67.5 54,74Z" />
+    </group>
+</vector>
