@@ -56,10 +56,10 @@ import com.android.launcher3.util.Themes;
 import com.android.launcher3.views.ActivityContext;
 import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.theme.color.ColorOption;
-import app.lawnchair.theme.color.tokens.ColorTokens;
-import app.lawnchair.util.LawnchairUtilsKt;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.theme.color.ColorOption;
+import io.github.mininxd.pecellauncher.theme.color.tokens.ColorTokens;
+import io.github.mininxd.pecellauncher.util.LawnchairUtilsKt;
 
 /**
  * This object represents a FolderIcon preview background. It stores drawing /

@@ -52,8 +52,8 @@ import java.util.Calendar;
 import java.util.concurrent.TimeUnit;
 import java.util.function.IntFunction;
 
-import app.lawnchair.icons.ClockMetadata;
-import app.lawnchair.icons.CustomAdaptiveIconDrawable;
+import io.github.mininxd.pecellauncher.icons.ClockMetadata;
+import io.github.mininxd.pecellauncher.icons.CustomAdaptiveIconDrawable;
 
 /**
  * Wrapper over {@link AdaptiveIconDrawable} to intercept icon flattening logic for dynamic

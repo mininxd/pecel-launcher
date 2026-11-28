@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'app.lawnchair.hidden_api'
+    namespace 'io.github.mininxd.pecellauncher.hidden_api'
     buildFeatures {
         aidl true
     }

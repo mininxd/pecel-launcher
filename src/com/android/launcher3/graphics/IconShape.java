@@ -56,8 +56,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.lawnchair.icons.CustomAdaptiveIconDrawable;
-import app.lawnchair.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.icons.CustomAdaptiveIconDrawable;
 
 /**
  * Abstract representation of the shape of an icon shape
@@ -211,37 +210,6 @@ public final class IconShape implements SafeCloseable {
             });
 
             return va;
-        }
-    }
-
-    public static final class AdaptiveIconShape extends PathShape {
-
-        private final app.lawnchair.icons.shape.IconShape mIconShape;
-
-        public AdaptiveIconShape(Context context) {
-            PreferenceManager2 preferenceManager2 = PreferenceManager2.getInstance(context);
-            mIconShape = PreferenceExtensionsKt.firstBlocking(preferenceManager2.getIconShape());
-        }
-
-        @Override
-        public void addToPath(Path path, float offsetX, float offsetY, float radius) {
-            mIconShape.addShape(path, offsetX, offsetY, radius);
-        }
-
-        @Override
-        protected AnimatorUpdateListener newUpdateListener(Rect startRect, Rect endRect, float endRadius,
-                Path outPath) {
-            float startRadius = startRect.width() / 2f;
-            float[] start = new float[] { startRect.left, startRect.top, startRect.right, startRect.bottom };
-            float[] end = new float[] { endRect.left, endRect.top, endRect.right, endRect.bottom };
-            FloatArrayEvaluator evaluator = new FloatArrayEvaluator();
-            return animation -> {
-                float progress = (float) animation.getAnimatedValue();
-                float[] values = evaluator.evaluate(progress, start, end);
-                mIconShape.addToPath(outPath,
-                        values[0], values[1], values[2], values[3],
-                        startRadius, endRadius, progress);
-            };
         }
     }
 

@@ -21,17 +21,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER"/>
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.READ_HISTORY_BOOKMARKS" />
-    <uses-permission android:name="android.permission.WRITE_HISTORY_BOOKMARKS" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" tools:ignore="ProtectedPermissions"/>
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" tools:ignore="ProtectedPermissions"/>
     <uses-permission android:name="android.permission.MANAGE_USERS" tools:ignore="ProtectedPermissions"/>
@@ -53,98 +44,23 @@
         tools:node="remove" />
 
     <application>
-        <meta-data
-            android:name="preloaded_fonts"
-            android:resource="@array/preloaded_fonts" />
-
-        <activity
-            android:name="app.lawnchair.ui.preferences.PreferenceActivity"
-            android:autoRemoveFromRecents="true"
-            android:exported="true"
-            android:label="@string/settings_button_text"
-            android:theme="@style/Theme.Lawnchair"
-            android:windowSoftInputMode="adjustResize"
-            android:enableOnBackInvokedCallback="true">
-            <intent-filter android:priority="1">
-                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
 
         <activity
             android:name="com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher"
             tools:node="remove" />
 
         <activity
-            android:name="app.lawnchair.BlankActivity"
+            android:name="io.github.mininxd.pecellauncher.BlankActivity"
             android:theme="@style/Theme.Transparent" />
 
-        <activity
-            android:name="app.lawnchair.smartspace.SmartspacePreferencesShortcut"
-            android:theme="@style/Theme.Transparent" />
-
-        <receiver
-            android:name="app.lawnchair.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin"
-            android:description="@string/dt2s_admin_hint"
-            android:exported="true"
-            android:label="@string/derived_app_name"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/sleep_policy" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
-
-        <service
-            android:name="app.lawnchair.LawnchairAccessibilityService"
-            android:exported="false"
-            android:label="@string/derived_app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
-
         <provider
-            android:name="app.lawnchair.bugreport.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths" />
-        </provider>
-
-        <provider
-            android:name="app.lawnchair.search.LawnchairRecentSuggestionProvider"
+            android:name="io.github.mininxd.pecellauncher.search.LawnchairRecentSuggestionProvider"
             android:authorities="${applicationId}.search.LawnchairRecentSuggestionProvider"
             android:syncable="true"
             android:exported="false" />
 
         <receiver
-            android:name="app.lawnchair.bugreport.BugReportReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="${applicationId}.bugreport.COPY" />
-                <action android:name="${applicationId}.bugreport.UPLOAD" />
-                <action android:name="${applicationId}.bugreport.UPLOAD_COMPLETE" />
-            </intent-filter>
-        </receiver>
-
-        <service
-            android:name="app.lawnchair.bugreport.UploaderService"
-            android:enabled="true"
-            android:exported="false"
-            android:process=":bugReport"
-            android:foregroundServiceType="dataSync" />
-
-        <receiver
-            android:name="app.lawnchair.smartspace.SmartspaceAppWidgetProvider"
+            android:name="io.github.mininxd.pecellauncher.smartspace.SmartspaceAppWidgetProvider"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -166,5 +82,11 @@
             android:name="org.chickenhook.restrictionbypass.BypassProvider"
             android:authorities="${applicationId}.restrictionbypass"
             tools:node="remove"/>
-    </application>
+            <activity
+            android:name="io.github.mininxd.pecellauncher.about.AboutActivity"
+            android:label="@string/about_title"
+            android:theme="@style/HomeSettings.Theme"
+            android:exported="false"
+            android:autoRemoveFromRecents="true" />
+</application>
 </manifest>

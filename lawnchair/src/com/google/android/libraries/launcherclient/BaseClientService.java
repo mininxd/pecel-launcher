@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.util.Log;
-import app.lawnchair.FeedBridge;
+import io.github.mininxd.pecellauncher.FeedBridge;
 
 public class BaseClientService implements ServiceConnection {
     private boolean mConnected;

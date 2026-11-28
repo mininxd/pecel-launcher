@@ -90,8 +90,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import io.github.mininxd.pecellauncher.PecelApp;
+import io.github.mininxd.pecellauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Model delegate which loads prediction items
@@ -257,7 +257,7 @@ public class QuickstepModelDelegate extends ModelDelegate {
         // ModelDelegate
         // instance, as there will be additional instances that may be destroyed at any
         // time.
-        if (mIsPrimaryInstance && LawnchairApp.isRecentsEnabled()) {
+        if (mIsPrimaryInstance && PecelApp.isRecentsEnabled()) {
             registerSnapshotLoggingCallback();
         }
     }

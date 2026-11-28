@@ -54,9 +54,9 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-import app.lawnchair.icons.CustomAdaptiveIconDrawable;
-import app.lawnchair.icons.ExtendedBitmapDrawable;
-import app.lawnchair.icons.IconPreferencesKt;
+import io.github.mininxd.pecellauncher.icons.CustomAdaptiveIconDrawable;
+import io.github.mininxd.pecellauncher.icons.ExtendedBitmapDrawable;
+import io.github.mininxd.pecellauncher.icons.IconPreferencesKt;
 
 /**
  * Class to handle monochrome themed app icons

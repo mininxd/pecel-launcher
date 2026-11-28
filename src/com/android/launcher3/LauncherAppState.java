@@ -65,8 +65,8 @@ import com.android.launcher3.util.Themes;
 import com.android.launcher3.util.TraceHelper;
 import com.android.launcher3.widget.custom.CustomWidgetManager;
 
-import app.lawnchair.LawnchairAppKt;
-import app.lawnchair.icons.LawnchairIconProvider;
+import io.github.mininxd.pecellauncher.PecelAppKt;
+import io.github.mininxd.pecellauncher.icons.LawnchairIconProvider;
 
 public class LauncherAppState implements SafeCloseable {
 
@@ -79,7 +79,7 @@ public class LauncherAppState implements SafeCloseable {
         @Override
         protected void onPostInit(Context context) {
             super.onPostInit(context);
-            LawnchairAppKt.getLawnchairApp(context).onLauncherAppStateCreated();
+            PecelAppKt.getLawnchairApp(context).onLauncherAppStateCreated();
         }
     };
 

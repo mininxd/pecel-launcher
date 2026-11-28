@@ -176,7 +176,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import io.github.mininxd.pecellauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Manages the opening and closing app transitions from Launcher
@@ -1307,7 +1307,7 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
     public static int getRotationChange(RemoteAnimationTarget[] appTargets) {
         int rotationChange = 0;
         for (RemoteAnimationTarget target : appTargets) {
-            // LC: https://github.com/LawnchairLauncher/lawnchair/pull/3776
+            // LC: https://github.com/PecelLauncher/lawnchair/pull/3776
             try {
                 if (Math.abs(target.rotationChange) > Math.abs(rotationChange)) {
                     rotationChange = target.rotationChange;

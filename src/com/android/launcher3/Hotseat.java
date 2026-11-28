@@ -44,12 +44,12 @@ import com.android.launcher3.taskbar.BlurredBitmapDrawable;
 import com.hoko.blur.HokoBlur;
 import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 
-import app.lawnchair.hotseat.DisabledHotseat;
-import app.lawnchair.hotseat.HotseatMode;
-import app.lawnchair.hotseat.LawnchairHotseat;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.theme.drawable.DrawableTokens;
+import io.github.mininxd.pecellauncher.hotseat.DisabledHotseat;
+import io.github.mininxd.pecellauncher.hotseat.HotseatMode;
+import io.github.mininxd.pecellauncher.hotseat.LawnchairHotseat;
+import io.github.mininxd.pecellauncher.preferences.PreferenceManager;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.theme.drawable.DrawableTokens;
 
 import com.android.launcher3.util.HorizontalInsettableView;
 import com.android.launcher3.util.MultiTranslateDelegate;

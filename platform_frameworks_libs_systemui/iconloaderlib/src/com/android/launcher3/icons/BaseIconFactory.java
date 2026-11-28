@@ -47,10 +47,10 @@ import com.android.launcher3.util.UserIconInfo;
 
 import java.lang.annotation.Retention;
 
-import app.lawnchair.icons.CustomAdaptiveIconDrawable;
-import app.lawnchair.icons.ExtendedBitmapDrawable;
-import app.lawnchair.icons.FixedScaleDrawable;
-import app.lawnchair.icons.IconPreferencesKt;
+import io.github.mininxd.pecellauncher.icons.CustomAdaptiveIconDrawable;
+import io.github.mininxd.pecellauncher.icons.ExtendedBitmapDrawable;
+import io.github.mininxd.pecellauncher.icons.FixedScaleDrawable;
+import io.github.mininxd.pecellauncher.icons.IconPreferencesKt;
 
 /**
  * This class will be moved to androidx library. There shouldn't be any dependency outside

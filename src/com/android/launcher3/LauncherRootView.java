@@ -24,10 +24,10 @@ import com.android.launcher3.util.window.WindowManagerProxy;
 import java.util.Collections;
 import java.util.List;
 
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.util.FileAccessManager;
-import app.lawnchair.util.FileAccessState;
+import io.github.mininxd.pecellauncher.preferences.PreferenceManager;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.util.FileAccessManager;
+import io.github.mininxd.pecellauncher.util.FileAccessState;
 
 public class LauncherRootView extends InsettableFrameLayout {
 

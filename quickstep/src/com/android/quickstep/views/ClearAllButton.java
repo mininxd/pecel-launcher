@@ -39,8 +39,8 @@ import com.android.quickstep.util.BorderAnimator;
 
 import kotlin.Unit;
 
-import app.lawnchair.font.FontManager;
-import app.lawnchair.theme.drawable.DrawableTokens;
+import io.github.mininxd.pecellauncher.font.FontManager;
+import io.github.mininxd.pecellauncher.theme.drawable.DrawableTokens;
 
 public class ClearAllButton extends Button {
 

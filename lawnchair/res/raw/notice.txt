@@ -1,0 +1,29 @@
+pecel launcher
+Copyright 2026 mininxd
+
+Licensed under the Apache License, Version 2.0 (LICENSE.txt).
+
+This product is a modified version of the following open source projects:
+
+  * AOSP Launcher3 - Copyright (c) 2005-2008 and later, The Android Open Source Project.
+    https://android.googlesource.com/platform/packages/apps/Launcher3
+    Licensed under the Apache License, Version 2.0.
+
+  * Lawnchair (15-dev branch, commit 505dbc40e6154c05158b5d0271c45f6a885a411b)
+    Copyright (c) Lawnchair contributors. https://github.com/PecelLauncher/lawnchair
+    Licensed under the Apache License, Version 2.0. The Lawnchair settings app and the
+    Lawnchair-only features have been removed; the files that carried a GPL-3.0 header
+    were deleted or replaced with new code.
+
+  * platform_frameworks_libs_systemui (Lawnchair fork of the AOSP library)
+    Licensed under the Apache License, Version 2.0.
+
+  * Material Design Icons glyphs - Copyright Google LLC.
+    Licensed under the Apache License, Version 2.0.
+
+Weather data is provided by Open-Meteo (https://open-meteo.com) under CC BY 4.0.
+
+pecel launcher is an independent project. It is not affiliated with, endorsed by, or
+sponsored by Google LLC or the Lawnchair team. "Pixel" and "Android" are trademarks of
+Google LLC and are used here only to describe compatibility and inspiration. No proprietary
+Google code, fonts, or artwork is included.

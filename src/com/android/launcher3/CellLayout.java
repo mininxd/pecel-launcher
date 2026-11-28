@@ -85,9 +85,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Stack;
 
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.theme.color.tokens.ColorTokens;
-import app.lawnchair.theme.drawable.DrawableTokens;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.theme.color.tokens.ColorTokens;
+import io.github.mininxd.pecellauncher.theme.drawable.DrawableTokens;
 
 public class CellLayout extends ViewGroup {
     private static final String TAG = "CellLayout";

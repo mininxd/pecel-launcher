@@ -93,12 +93,12 @@ import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.Locale;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.font.FontManager;
-import app.lawnchair.gestures.IconGestureListener;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.util.LawnchairUtilsKt;
+import io.github.mininxd.pecellauncher.PecelApp;
+import io.github.mininxd.pecellauncher.font.FontManager;
+import io.github.mininxd.pecellauncher.gestures.IconGestureListener;
+import io.github.mininxd.pecellauncher.preferences.PreferenceManager;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.util.LawnchairUtilsKt;
 
 /**
  * TextView that draws a bubble behind the text. We cannot use a

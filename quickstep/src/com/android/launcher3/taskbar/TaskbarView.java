@@ -71,9 +71,9 @@ import com.android.quickstep.util.AssistStateManager;
 
 import java.util.function.Predicate;
 
-import app.lawnchair.hotseat.HotseatMode;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.theme.color.tokens.ColorTokens;
+import io.github.mininxd.pecellauncher.hotseat.HotseatMode;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.theme.color.tokens.ColorTokens;
 
 /**
  * Hosts the Taskbar content such as Hotseat and Recent Apps. Drawn on top of

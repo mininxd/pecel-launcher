@@ -112,15 +112,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import app.lawnchair.DeviceProfileOverrides;
-import app.lawnchair.data.iconoverride.IconOverrideRepository;
-import app.lawnchair.font.FontCache;
-import app.lawnchair.font.FontManager;
-import app.lawnchair.icons.IconPackProvider;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.smartspace.provider.SmartspaceProvider;
-import app.lawnchair.theme.ThemeProvider;
+import io.github.mininxd.pecellauncher.DeviceProfileOverrides;
+import io.github.mininxd.pecellauncher.data.iconoverride.IconOverrideRepository;
+import io.github.mininxd.pecellauncher.font.FontManager;
+import io.github.mininxd.pecellauncher.icons.IconPackProvider;
+import io.github.mininxd.pecellauncher.preferences.PreferenceManager;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.smartspace.provider.SmartspaceProvider;
+import io.github.mininxd.pecellauncher.theme.ThemeProvider;
 
 /**
  * Utility class for generating the preview of Launcher for a given
@@ -149,7 +148,6 @@ public class LauncherPreviewRenderer extends ContextWrapper
             mIdp = idp;
             putBaseInstance(PreferenceManager.INSTANCE);
             putBaseInstance(PreferenceManager2.INSTANCE);
-            putBaseInstance(FontCache.INSTANCE);
             putBaseInstance(FontManager.INSTANCE);
             putBaseInstance(ThemeProvider.INSTANCE);
             putBaseInstance(IconPackProvider.INSTANCE);

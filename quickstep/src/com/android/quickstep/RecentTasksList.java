@@ -54,8 +54,8 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import io.github.mininxd.pecellauncher.PecelApp;
+import io.github.mininxd.pecellauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Manages the recent task list from the system, caching it as necessary.
@@ -90,7 +90,7 @@ public class RecentTasksList {
         mChangeId = 1;
         mSysUiProxy = sysUiProxy;
 
-        if (LawnchairApp.isRecentsEnabled()) {
+        if (PecelApp.isRecentsEnabled()) {
             if (LawnchairQuickstepCompat.ATLEAST_U) {
                 sysUiProxy.registerRecentTasksListener(new IRecentTasksListener.Stub() {
                     @Override

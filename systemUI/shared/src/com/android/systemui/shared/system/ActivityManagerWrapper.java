@@ -60,9 +60,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.function.Consumer;
 
-import app.lawnchair.compat.LawnchairQuickstepCompat;
-import app.lawnchair.compatlib.RecentsAnimationRunnerCompat;
-import app.lawnchair.compatlib.eleven.ActivityManagerCompatVR;
+import io.github.mininxd.pecellauncher.compat.LawnchairQuickstepCompat;
+import io.github.mininxd.pecellauncher.compatlib.RecentsAnimationRunnerCompat;
+import io.github.mininxd.pecellauncher.compatlib.eleven.ActivityManagerCompatVR;
 
 public class ActivityManagerWrapper {
 

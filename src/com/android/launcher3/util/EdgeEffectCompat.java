@@ -22,7 +22,7 @@ import android.widget.EdgeEffect;
 
 import com.android.launcher3.Utilities;
 
-import app.lawnchair.ui.StretchEdgeEffect;
+import io.github.mininxd.pecellauncher.ui.StretchEdgeEffect;
 
 /**
  * Extension of {@link EdgeEffect} to allow backwards compatibility

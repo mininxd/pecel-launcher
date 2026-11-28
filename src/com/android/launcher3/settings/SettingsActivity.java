@@ -239,6 +239,10 @@ public class SettingsActivity extends FragmentActivity
          * will remove that preference from the list.
          */
         protected boolean initPreference(Preference preference) {
+            if (getActivity() != null
+                    && !io.github.mininxd.pecellauncher.settings.HomeSettingsBinder.bind(getActivity(), preference)) {
+                return false;
+            }
             switch (preference.getKey()) {
                 case NOTIFICATION_DOTS_PREFERENCE_KEY:
                     return BuildConfigs.NOTIFICATION_DOTS_ENABLED;

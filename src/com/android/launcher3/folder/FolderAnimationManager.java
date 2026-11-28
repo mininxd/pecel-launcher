@@ -54,9 +54,9 @@ import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 
 import java.util.List;
 
-import app.lawnchair.theme.color.ColorOption;
-import app.lawnchair.theme.color.tokens.ColorTokens;
-import app.lawnchair.util.LawnchairUtilsKt;
+import io.github.mininxd.pecellauncher.theme.color.ColorOption;
+import io.github.mininxd.pecellauncher.theme.color.tokens.ColorTokens;
+import io.github.mininxd.pecellauncher.util.LawnchairUtilsKt;
 
 /**
  * Manages the opening and closing animations for a {@link Folder}.

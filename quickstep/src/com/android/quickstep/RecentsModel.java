@@ -58,8 +58,8 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import io.github.mininxd.pecellauncher.PecelApp;
+import io.github.mininxd.pecellauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Singleton class to load and manage recents model.
@@ -127,7 +127,7 @@ public class RecentsModel implements RecentTasksDataSource, IconChangeListener,
         }
 
         mTaskStackChangeListeners = taskStackChangeListeners;
-        if (LawnchairApp.isRecentsEnabled()) {
+        if (PecelApp.isRecentsEnabled()) {
             TaskStackChangeListeners.getInstance().registerTaskStackListener(this);
         }
         iconProvider.registerIconChangeListener(this, MAIN_EXECUTOR.getHandler());

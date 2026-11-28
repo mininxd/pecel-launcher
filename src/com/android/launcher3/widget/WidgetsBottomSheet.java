@@ -44,8 +44,8 @@ import com.android.launcher3.widget.util.WidgetsTableUtils;
 
 import java.util.List;
 
-import app.lawnchair.font.FontManager;
-import app.lawnchair.theme.drawable.DrawableTokens;
+import io.github.mininxd.pecellauncher.font.FontManager;
+import io.github.mininxd.pecellauncher.theme.drawable.DrawableTokens;
 
 /**
  * Bottom sheet for the "Widgets" system shortcut in the long-press popup.

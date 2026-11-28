@@ -49,10 +49,10 @@
 }
 
 # Lawnchair specific rules.
--keep class app.lawnchair.LawnchairProto$* { *; }
--keep class app.lawnchair.LawnchairApp { *; }
--keep class app.lawnchair.LawnchairLauncher { *; }
--keep class app.lawnchair.compatlib.** { *; }
+-keep class io.github.mininxd.pecellauncher.LawnchairProto$* { *; }
+-keep class io.github.mininxd.pecellauncher.PecelApp { *; }
+-keep class io.github.mininxd.pecellauncher.PecelLauncher { *; }
+-keep class io.github.mininxd.pecellauncher.compatlib.** { *; }
 -keep class android.view.** { *; }
 
 -keep class com.google.protobuf.Timestamp { *; }

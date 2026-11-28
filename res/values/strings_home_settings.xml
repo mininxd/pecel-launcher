@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home settings strings for pecel launcher. Copyright 2026 mininxd, Apache-2.0. -->
+<resources>
+    <string name="home_pref_smartspace_preferences_in_settings">At a Glance</string>
+    <string name="home_pref_smartspace_preferences_in_settings_desc">At the top of your home screen</string>
+    <string name="home_pref_smartspace_pref_weather_title">Weather</string>
+    <string name="home_pref_smartspace_pref_weather_desc">Current conditions for your approximate location</string>
+    <string name="home_pref_smartspace_pref_battery_title">Battery</string>
+    <string name="home_pref_smartspace_pref_battery_desc">Charging status and low battery</string>
+    <string name="home_pref_smartspace_pref_media_title">Now playing</string>
+    <string name="home_pref_smartspace_pref_media_desc">Music and media that is playing</string>
+    <string name="home_pref_suggestion_pref_screen_desc">For all apps and home screen suggestions</string>
+    <string name="home_pref_suggestion_pref_all_apps_title">Suggestions in app list</string>
+    <string name="home_pref_suggestion_pref_all_apps_desc">Show suggested apps at the top of your app list</string>
+    <string name="home_pref_search_pref_screen_title">Search your phone</string>
+    <string name="home_pref_search_pref_screen_desc">Choose what shows in search results when you swipe up on your phone\'s home screen</string>
+    <string name="home_pref_keyboard_show">Always show keyboard</string>
+    <string name="home_pref_keyboard_show_desc">When swiping up on your home screen</string>
+    <string name="home_pref_search_pref_category_result_types">Show in search results</string>
+    <string name="home_pref_search_pref_result_shortcuts_title">Shortcuts</string>
+    <string name="home_pref_search_pref_result_shortcuts_desc">Show shortcuts for apps and people</string>
+    <string name="home_pref_search_pref_result_people_desc">From your contacts</string>
+    <string name="home_pref_search_pref_result_settings_title">Settings</string>
+    <string name="home_pref_search_pref_result_websuggest_title">Web suggestions</string>
+    <string name="home_pref_search_pref_result_on_device_results_title">Device results</string>
+    <string name="home_pref_search_pref_result_on_device_results_desc">History-based device results and suggestions</string>
+    <string name="home_pref_add_icons_title">Add app icons to home screen</string>
+</resources>

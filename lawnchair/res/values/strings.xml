@@ -143,7 +143,7 @@
     <string name="my_folder_label">My folder</string>
 
     <!-- A11y description -->
-    <string name="accessibility_service_description">To perform certain actions (such as locking your phone) when performing a gesture, pecel launcher requires accessibility access.\n\nLawnchair doesn\'t watch any user action, though the privilege to do so is required for all accessibility services. pecel launcher discards any event sent by the system.\n\nIn order to lock your phone, or to open the Recents screen, pecel launcher uses the performGlobalAction Accessibility service.</string>
+    <string name="accessibility_service_description">To perform certain actions (such as locking your phone) when performing a gesture, pecel launcher requires accessibility access.\n\npecel launcher doesn\'t watch any user action, though the privilege to do so is required for all accessibility services. pecel launcher discards any event sent by the system.\n\nIn order to lock your phone, or to open the Recents screen, pecel launcher uses the performGlobalAction Accessibility service.</string>
 
     <string name="iconPackPackageDefault" translatable="false">""</string>
 
@@ -563,10 +563,10 @@
 
 
     <string name="d2ts_recents_a11y_hint_title">Turn on accessibility service</string>
-    <string name="dt2s_a11y_hint">To use Double-Tap to Sleep, turn on the pecel launcher accessibility service. Tap \"Open settings\", select \"pecel launcher\" and turn on \"Use pecel launcher.\"\n\nLawnchair uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, pecel launcher is not configured for that functionality and receives no events.</string>
+    <string name="dt2s_a11y_hint">To use Double-Tap to Sleep, turn on the pecel launcher accessibility service. Tap \"Open settings\", select \"pecel launcher\" and turn on \"Use pecel launcher.\"\n\npecel launcher uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, pecel launcher is not configured for that functionality and receives no events.</string>
     <string name="dt2s_recents_warning_open_settings">Open settings</string>
 
-    <string name="recents_a11y_hint">To use Open Recents screen, turn on the pecel launcher accessibility service. Tap \"Open settings\", select \"pecel launcher\" and turn on \"Use pecel launcher.\"\n\nLawnchair uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, pecel launcher is not configured for that functionality and receives no events.</string>
+    <string name="recents_a11y_hint">To use Open Recents screen, turn on the pecel launcher accessibility service. Tap \"Open settings\", select \"pecel launcher\" and turn on \"Use pecel launcher.\"\n\npecel launcher uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, pecel launcher is not configured for that functionality and receives no events.</string>
 
     <!--
 
@@ -922,6 +922,6 @@
     <!-- Message shown when all home screen views are removed -->
     <string name="home_screen_all_views_removed_msg">Home screen cleared</string>
     <string name="about_upstream_launcher3" translatable="false">Launcher3</string>
-    <string name="about_upstream_lawnchair" translatable="false">Lawnchair</string>
+    <string name="about_upstream_lawnchair" translatable="false">pecel launcher</string>
     <string name="smartspace_weather_widget_reader">Weather from search app widget</string>
 </resources>

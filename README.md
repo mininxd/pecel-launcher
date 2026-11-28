@@ -22,40 +22,53 @@ closed source, such as the At a Glance date and weather row and the bottom searc
 &nbsp;&nbsp;
 <img src="docs/screenshot-drawer.png" width="250" alt="App drawer with search" />
 &nbsp;&nbsp;
-<img src="docs/screenshot-settings.png" width="250" alt="Settings" />
+<img src="docs/screenshot-settings.png" width="250" alt="Home settings" />
+&nbsp;&nbsp;
+<img src="docs/screenshot-about.png" width="250" alt="About" />
 </div>
 
 ## Features
 
+pecel launcher keeps things as simple as the stock Pixel home screen. There is no extra
+settings app, no icon packs and no gesture editor: what you see is what you get.
+
 ### Home screen
 - **At a Glance** row with the date, local weather (Open-Meteo, no account or API key),
   charging status, low battery and now playing music.
-- **Bottom search pill** in the dock that opens on-device search, with optional voice and
-  camera shortcuts and a choice of search apps or websites.
-- Pixel grid presets (5×5, 4×5, 4×4, 3×3, 2×2) or a custom grid, page dots, and widget
-  resizing with rounded corners.
-- Notification dots with optional counts, app shortcuts and the Material You long-press menu.
-- Lock the home screen layout, hide the status bar and pick the app closing animation.
-- Optional left-hand feed page when a compatible feed provider is installed.
+- **Search bar** in the dock that opens on-device search.
+- Pixel style grid, page dots, widgets with rounded corners and the Material You long-press
+  menu with **Wallpaper & style**, **Widgets** and **Home settings**.
+- Notification dots and app shortcuts.
 
 ### App drawer
-- Vertical, alphabetical app list with a search bar on top and a suggested apps row.
-- **Search your phone**: apps, shortcuts, contacts, settings, files, recent items, a calculator
-  and web suggestions, each of which can be turned on or off.
-- Work profile tab, hidden apps and drawer folders.
+- Swipe up for an alphabetical app list with a search bar on top and a suggested apps row.
+- **Search your phone**: apps, app shortcuts, contacts, settings, recent searches and web
+  suggestions.
+- Work profile tab.
 
 ### Look and feel
 - **Material You** dynamic colors taken from your wallpaper, on Android 12 and newer, with a
   built-in color engine for older versions.
-- **Themed icons** (monochrome icons tinted to your wallpaper colors), icon packs, icon shapes
-  and adaptive icon backgrounds.
-- Light and dark theme, and the Inter typeface or any system font.
-- Home screen rotation, double-tap to sleep and configurable swipe gestures.
+- **Themed icons** on Android 13 and newer, round adaptive icons and the system font.
+- Light and dark theme that follows the system.
+
+### Home settings
+The settings screen follows the Pixel launcher item for item, plus an About page at the end:
+
+| Item | What it does |
+| --- | --- |
+| Notification dots | Show dots on app icons |
+| At a Glance | Weather, battery and now playing on the home screen |
+| Add app icons to home screen | Put new apps on the home screen |
+| Suggestions | Suggested apps row in the app list |
+| Search your phone | Keyboard behavior and what shows in search results |
+| Allow home screen rotation | Rotate the home screen with the phone |
+| About | Version, package name, contributors, source code and open source licenses |
 
 ### Recents
 - On a stock phone the system recents screen is used. If pecel launcher is installed as the
-  system recents provider (root or a custom ROM), the Launcher3 QuickStep overview, gesture
-  navigation animations and app suggestions in Overview become available.
+  system recents provider (root or a custom ROM), the Launcher3 QuickStep overview and gesture
+  navigation animations become available.
 
 ## Install
 
@@ -87,7 +100,7 @@ Every push to `main` is built by GitHub Actions (`.github/workflows/build.yml`),
 | --- | --- |
 | `src/`, `res/` | AOSP Launcher3 core |
 | `quickstep/` | Launcher3 recents and gesture integration |
-| `lawnchair/` | Settings, search, At a Glance, theming and other app features |
+| `lawnchair/` | Search, At a Glance, weather, theming and the About screen (`io.github.mininxd.pecellauncher`) |
 | `platform_frameworks_libs_systemui/` | Icon loader, animation and search UI libraries |
 | `systemUI/`, `wmshell/`, `compatLib/`, `prebuilts/` | Framework stubs needed to build outside the Android platform |
 
@@ -95,20 +108,20 @@ Every push to `main` is built by GitHub Actions (`.github/workflows/build.yml`),
 
 pecel launcher has no analytics and no ads. The weather row sends your approximate location
 (rounded to about 1 km) to [Open-Meteo](https://open-meteo.com) only when weather is turned on
-and location permission is granted. Web suggestions are requested from the search provider you
-choose only while you type in the search bar.
+and location permission is granted. Web suggestions are requested only while you type in the search
+bar, and can be turned off in *Home settings → Search your phone*.
 
 ## Credits and license
 
 - [AOSP Launcher3](https://android.googlesource.com/platform/packages/apps/Launcher3) by The
   Android Open Source Project, Apache License 2.0.
-- [Lawnchair](https://github.com/LawnchairLauncher/lawnchair), whose Gradle build of Launcher3
-  this project starts from, Apache License 2.0.
-- [Inter](https://rsms.me/inter/) typeface, SIL Open Font License 1.1.
+- [Lawnchair](https://github.com/PecelLauncher/lawnchair), whose Gradle build of Launcher3
+  this project starts from, Apache License 2.0. Its settings app and extra features are not
+  included.
+- [Open-Meteo](https://open-meteo.com) weather data, CC BY 4.0.
 
-The source is available under the Apache License 2.0 (`LICENSE.txt`). A few files inherited
-from Lawnchair are GPL-3.0 (`LICENSE-GPL-3.0.txt`), so APK builds are distributed under the
-GPL-3.0. See `NOTICE` for details.
+pecel launcher is licensed under the Apache License 2.0 (`LICENSE.txt`). See `NOTICE` for
+details.
 
 pecel launcher is an independent project and is not affiliated with or endorsed by Google or
 the Lawnchair team. Pixel and Android are trademarks of Google LLC.

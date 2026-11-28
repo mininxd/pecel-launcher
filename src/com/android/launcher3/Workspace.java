@@ -37,7 +37,7 @@ import static com.android.launcher3.logging.StatsLogManager.LAUNCHER_STATE_HOME;
 import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_SWIPELEFT;
 import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_SWIPERIGHT;
 
-import static app.lawnchair.util.LawnchairUtilsKt.toBitmap;
+import static io.github.mininxd.pecellauncher.util.LawnchairUtilsKt.toBitmap;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -142,16 +142,16 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.LawnchairAppKt;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.smartspace.DoubleShadowTextView;
-import app.lawnchair.smartspace.SmartspaceAppWidgetProvider;
-import app.lawnchair.smartspace.model.LawnchairSmartspace;
-import app.lawnchair.smartspace.model.SmartspaceMode;
-import app.lawnchair.theme.drawable.DrawableTokens;
-import app.lawnchair.util.LawnchairUtilsKt;
+import io.github.mininxd.pecellauncher.PecelApp;
+import io.github.mininxd.pecellauncher.PecelAppKt;
+import io.github.mininxd.pecellauncher.preferences.PreferenceManager;
+import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2;
+import io.github.mininxd.pecellauncher.smartspace.DoubleShadowTextView;
+import io.github.mininxd.pecellauncher.smartspace.SmartspaceAppWidgetProvider;
+import io.github.mininxd.pecellauncher.smartspace.model.LawnchairSmartspace;
+import io.github.mininxd.pecellauncher.smartspace.model.SmartspaceMode;
+import io.github.mininxd.pecellauncher.theme.drawable.DrawableTokens;
+import io.github.mininxd.pecellauncher.util.LawnchairUtilsKt;
 
 /**
  * The workspace is a wide area with a wallpaper and a finite number of pages.
@@ -524,7 +524,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
 
         if (mDragInfo != null && mDragInfo.cell != null) {
             CellLayout layout = (CellLayout) (mDragInfo.cell instanceof LauncherAppWidgetHostView
-                    // https://github.com/LawnchairLauncher/lawnchair/issues/3143
+                    // https://github.com/PecelLauncher/lawnchair/issues/3143
                     && dragObject.dragView.getContentViewParent() != null
                             ? dragObject.dragView.getContentViewParent().getParent()
                             : mDragInfo.cell.getParent().getParent());
@@ -621,9 +621,9 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
 
     public void updateStatusbarClock() {
         if (mCurrentPage == 0 && PreferenceExtensionsKt.firstBlocking(mPreferenceManager2.getStatusBarClock())) {
-            LawnchairAppKt.getLawnchairApp(mLauncher).hideClockInStatusBar();
+            PecelAppKt.getLawnchairApp(mLauncher).hideClockInStatusBar();
         } else {
-            LawnchairAppKt.getLawnchairApp(mLauncher).restoreClockInStatusBar();
+            PecelAppKt.getLawnchairApp(mLauncher).restoreClockInStatusBar();
         }
     }
 

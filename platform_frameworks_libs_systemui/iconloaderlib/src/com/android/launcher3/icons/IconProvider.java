@@ -68,7 +68,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import app.lawnchair.icons.CustomAdaptiveIconDrawable;
+import io.github.mininxd.pecellauncher.icons.CustomAdaptiveIconDrawable;
 
 /**
  * Class to handle icon loading from different packages

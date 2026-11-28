@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'app.lawnchair.compatlib.thirteen'
+    namespace 'io.github.mininxd.pecellauncher.compatlib.thirteen'
 }
 
 addFrameworkJar('framework-13.jar')

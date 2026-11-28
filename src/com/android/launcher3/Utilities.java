@@ -113,8 +113,8 @@ import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import app.lawnchair.icons.ExtendedBitmapDrawable;
-import app.lawnchair.preferences.PreferenceManager;
+import io.github.mininxd.pecellauncher.icons.ExtendedBitmapDrawable;
+import io.github.mininxd.pecellauncher.preferences.PreferenceManager;
 
 /**
  * Various utilities shared amongst the Launcher's classes.

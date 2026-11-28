@@ -44,7 +44,7 @@ import com.android.launcher3.widget.picker.util.WidgetPreviewContainerSize;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.lawnchair.theme.drawable.DrawableTokens;
+import io.github.mininxd.pecellauncher.theme.drawable.DrawableTokens;
 
 /** A {@link TableLayout} for showing recommended widgets. */
 public final class WidgetsRecommendationTableLayout extends TableLayout {
