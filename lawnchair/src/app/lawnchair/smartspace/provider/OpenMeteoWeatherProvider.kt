@@ -24,7 +24,12 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
 import android.location.Location
 import android.location.LocationManager
+import android.location.LocationListener
 import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.Looper
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -41,6 +46,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
@@ -62,6 +69,8 @@ class OpenMeteoWeatherProvider(context: Context) :
     override val disabledTargets = listOf(dateOnlyTarget)
 
     override val internalTargets: Flow<List<SmartspaceTarget>> = flow {
+        // Show the date right away; the weather fills in once the first request finishes.
+        emit(listOf(dateOnlyTarget))
         while (true) {
             val target = runCatching { fetchTarget() }
                 .onFailure { Log.d(TAG, "weather update failed", it) }
@@ -104,8 +113,39 @@ class OpenMeteoWeatherProvider(context: Context) :
         return country in setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW")
     }
 
-    private fun fetchTarget(): SmartspaceTarget? {
-        val location = lastKnownLocation() ?: return null
+    /** Asks the system for one fresh coarse fix when nothing is cached yet. */
+    @Suppress("DEPRECATION")
+    private suspend fun currentLocation(): Location? {
+        if (!hasLocationPermission()) return null
+        val lm = context.getSystemService<LocationManager>() ?: return null
+        val provider = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
+            .firstOrNull { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) } ?: return null
+        return withTimeoutOrNull(LOCATION_TIMEOUT_MS) {
+            suspendCancellableCoroutine { cont ->
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        val signal = CancellationSignal()
+                        cont.invokeOnCancellation { signal.cancel() }
+                        lm.getCurrentLocation(provider, signal, context.mainExecutor) { cont.resume(it) }
+                    } else {
+                        val listener = object : LocationListener {
+                            override fun onLocationChanged(location: Location) = cont.resume(location)
+                            override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {}
+                            override fun onProviderEnabled(p: String) {}
+                            override fun onProviderDisabled(p: String) {}
+                        }
+                        cont.invokeOnCancellation { lm.removeUpdates(listener) }
+                        lm.requestSingleUpdate(provider, listener, Looper.getMainLooper())
+                    }
+                } catch (e: SecurityException) {
+                    cont.resume(null)
+                }
+            }
+        }
+    }
+
+    private suspend fun fetchTarget(): SmartspaceTarget? {
+        val location = lastKnownLocation() ?: currentLocation() ?: return null
         val fahrenheit = useFahrenheit()
         val lat = String.format(Locale.US, "%.2f", location.latitude)
         val lon = String.format(Locale.US, "%.2f", location.longitude)
@@ -176,6 +216,7 @@ class OpenMeteoWeatherProvider(context: Context) :
         private const val REFRESH_INTERVAL_MS = 30 * 60 * 1000L
         private const val RETRY_INTERVAL_MS = 5 * 60 * 1000L
         private const val PERMISSION_WAIT_MS = 60 * 1000L
+        private const val LOCATION_TIMEOUT_MS = 30 * 1000L
 
         private val dateOnlyTarget = SmartspaceTarget(
             id = "dateOnlyTarget",

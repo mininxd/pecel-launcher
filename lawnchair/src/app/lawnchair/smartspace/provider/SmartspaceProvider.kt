@@ -36,7 +36,8 @@ class SmartspaceProvider private constructor(context: Context) : SafeCloseable {
     val targets = state
         .map {
             if (it.requiresSetup.isNotEmpty()) {
-                listOf(setupTarget) + it.targets
+                // Keep the date card first, like Pixel; the setup hint comes after it.
+                it.targets + listOf(setupTarget)
             } else {
                 it.targets
             }
@@ -51,7 +52,7 @@ class SmartspaceProvider private constructor(context: Context) : SafeCloseable {
             title = context.getString(R.string.smartspace_requires_setup),
             intent = PreferenceActivity.createIntent(context, Smartspace),
         ),
-        score = 999f,
+        score = -1f,
         featureType = SmartspaceTarget.FeatureType.FEATURE_TIPS,
     )
 
