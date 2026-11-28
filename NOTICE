@@ -1,0 +1,32 @@
+pecel launcher
+Copyright 2026 mininxd
+
+This product is a modified version of the following open source projects:
+
+  * AOSP Launcher3 - Copyright (c) 2005-2008 and later, The Android Open Source Project.
+    https://android.googlesource.com/platform/packages/apps/Launcher3
+    Licensed under the Apache License, Version 2.0 (LICENSE.txt).
+
+  * Lawnchair (15-dev branch, commit 505dbc40e6154c05158b5d0271c45f6a885a411b)
+    Copyright (c) Lawnchair contributors. https://github.com/LawnchairLauncher/lawnchair
+    Licensed under the Apache License, Version 2.0 (LICENSE.txt). A small number of
+    source files carry a GNU General Public License v3.0 header (see LICENSE-GPL-3.0.txt):
+      lawnchair/src/app/lawnchair/icons/shape/*.kt
+      lawnchair/src/app/lawnchair/flowerpot/**
+      lawnchair/src/app/lawnchair/font/FontCache.kt
+      lawnchair/src/app/lawnchair/font/googlefonts/GoogleFontsListing.kt
+    Because those files are compiled into the app, distributed APKs are provided under
+    the terms of the GPL-3.0, with the complete corresponding source in this repository.
+
+  * platform_frameworks_libs_systemui (Lawnchair fork of the AOSP library)
+    Licensed under the Apache License, Version 2.0.
+
+  * Inter typeface - Copyright (c) 2016 The Inter Project Authors.
+    Licensed under the SIL Open Font License, Version 1.1.
+
+  * Material Symbols glyphs - Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+
+pecel launcher is an independent project. It is not affiliated with, endorsed by, or
+sponsored by Google LLC or the Lawnchair team. "Pixel" and "Android" are trademarks of
+Google LLC and are used here only to describe compatibility and inspiration. No proprietary
+Google code, fonts, or artwork is included.
