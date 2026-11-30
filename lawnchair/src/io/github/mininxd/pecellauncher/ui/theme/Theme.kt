@@ -22,7 +22,10 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -45,17 +48,21 @@ import io.github.mininxd.pecellauncher.ui.preferences.components.ThemeChoice
 import io.github.mininxd.pecellauncher.wallpaper.WallpaperManagerCompat
 import com.android.launcher3.Utilities
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LawnchairTheme(
     darkTheme: Boolean = isSelectedThemeDark,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = getColorScheme(darkTheme = darkTheme)
-    MaterialTheme(
+    // Material 3 Expressive is the single design system for every Compose surface in the
+    // app (bottom sheets, dialogs): expressive motion scheme, M3E shapes and typography.
+    MaterialExpressiveTheme(
         colorScheme = colorScheme,
+        motionScheme = MotionScheme.expressive(),
         typography = Typography,
-        content = content,
         shapes = Shapes,
+        content = content,
     )
 }
 
