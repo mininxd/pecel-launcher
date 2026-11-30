@@ -18,7 +18,6 @@ package io.github.mininxd.pecellauncher.settings
 
 import android.content.Context
 import android.content.Intent
-import com.android.launcher3.settings.SettingsActivity
 
 /** Deep links into the Compose Home settings screens (root keys kept from the classic UI). */
 object SettingsNavigation {
@@ -26,7 +25,7 @@ object SettingsNavigation {
     const val SCREEN_SEARCH = "search_settings"
 
     fun createIntent(context: Context, rootKey: String? = null): Intent =
-        Intent(context, SettingsActivity::class.java).apply {
-            if (rootKey != null) putExtra(SettingsActivity.EXTRA_FRAGMENT_ROOT_KEY, rootKey)
+        Intent(context, PecelSettingsActivity::class.java).apply {
+            if (rootKey != null) putExtra(PecelSettingsActivity.EXTRA_FRAGMENT_ROOT_KEY, rootKey)
         }
 }

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2015 The Android Open Source Project
+     Modifications copyright 2026 mininxd
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+          http://www.apache.org/licenses/LICENSE-2.0
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- Home settings. Mirrors the item order of the Pixel launcher. -->
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:launcher="http://schemas.android.com/apk/res-auto"
+    android:key="preference_screen"
+    android:persistent="false">
+
+    <com.android.launcher3.settings.NotificationDotsPreference
+        android:key="pref_icon_badging"
+        android:title="@string/notification_dots_title"
+        android:persistent="false"
+        android:widgetLayout="@layout/notification_pref_warning" />
+
+    <androidx.preference.PreferenceScreen
+        android:key="pref_smartspace"
+        android:title="@string/home_pref_smartspace_preferences_in_settings"
+        android:summary="@string/home_pref_smartspace_preferences_in_settings_desc"
+        android:persistent="false">
+        <SwitchPreference
+            android:key="pref_smartspace_weather"
+            android:title="@string/home_pref_smartspace_pref_weather_title"
+            android:summary="@string/home_pref_smartspace_pref_weather_desc"
+            android:persistent="false" />
+        <SwitchPreference
+            android:key="pref_smartspace_battery"
+            android:title="@string/home_pref_smartspace_pref_battery_title"
+            android:summary="@string/home_pref_smartspace_pref_battery_desc"
+            android:persistent="false" />
+        <SwitchPreference
+            android:key="pref_smartspace_media"
+            android:title="@string/home_pref_smartspace_pref_media_title"
+            android:summary="@string/home_pref_smartspace_pref_media_desc"
+            android:persistent="false" />
+    </androidx.preference.PreferenceScreen>
+
+    <androidx.preference.PreferenceScreen
+        android:key="pref_gestures"
+        android:title="@string/home_pref_gestures_screen_title"
+        android:summary="@string/home_pref_gestures_screen_desc"
+        android:persistent="false">
+        <SwitchPreference
+            android:key="pref_double_tap_lock"
+            android:title="@string/home_pref_double_tap_lock_title"
+            android:summary="@string/home_pref_double_tap_lock_desc"
+            android:persistent="false" />
+        <SwitchPreference
+            android:key="pref_swipe_down_notifications"
+            android:title="@string/home_pref_swipe_down_notifications_title"
+            android:summary="@string/home_pref_swipe_down_notifications_desc"
+            android:persistent="false" />
+    </androidx.preference.PreferenceScreen>
+
+    <androidx.preference.PreferenceScreen
+        android:key="pref_icons"
+        android:title="@string/home_pref_icons_screen_title"
+        android:summary="@string/home_pref_icons_screen_desc"
+        android:persistent="false">
+        <SwitchPreference
+            android:key="pref_home_icon_labels"
+            android:title="@string/home_pref_home_icon_labels_title"
+            android:persistent="false" />
+        <SwitchPreference
+            android:key="pref_drawer_icon_labels"
+            android:title="@string/home_pref_drawer_icon_labels_title"
+            android:persistent="false" />
+        <androidx.preference.SeekBarPreference
+            android:key="pref_home_icon_size"
+            android:title="@string/home_pref_home_icon_size_title"
+            android:persistent="false"
+            android:min="80"
+            android:max="120"
+            android:defaultValue="100"
+            launcher:showSeekBarValue="true"
+            launcher:updatesContinuously="false" />
+        <androidx.preference.SeekBarPreference
+            android:key="pref_drawer_icon_size"
+            android:title="@string/home_pref_drawer_icon_size_title"
+            android:persistent="false"
+            android:min="80"
+            android:max="120"
+            android:defaultValue="100"
+            launcher:showSeekBarValue="true"
+            launcher:updatesContinuously="false" />
+    </androidx.preference.PreferenceScreen>
+
+    <SwitchPreference
+        android:key="pref_add_icon_to_home"
+        android:title="@string/home_pref_add_icons_title"
+        android:summary="@string/auto_add_shortcuts_description"
+        android:defaultValue="true"
+        android:persistent="true"
+        launcher:logIdOn="613"
+        launcher:logIdOff="614" />
+
+    <androidx.preference.PreferenceScreen
+        android:key="pref_suggestions"
+        android:title="@string/suggestion_pref_screen_title"
+        android:summary="@string/home_pref_suggestion_pref_screen_desc"
+        android:persistent="false">
+        <SwitchPreference
+            android:key="pref_suggestions_all_apps"
+            android:title="@string/home_pref_suggestion_pref_all_apps_title"
+            android:summary="@string/home_pref_suggestion_pref_all_apps_desc"
+            android:persistent="false" />
+    </androidx.preference.PreferenceScreen>
+
+    <androidx.preference.PreferenceScreen
+        android:key="search_settings"
+        android:title="@string/home_pref_search_pref_screen_title"
+        android:summary="@string/home_pref_search_pref_screen_desc"
+        android:persistent="false">
+        <SwitchPreference
+            android:key="pref_search_show_keyboard"
+            android:title="@string/home_pref_keyboard_show"
+            android:summary="@string/home_pref_keyboard_show_desc"
+            android:persistent="false" />
+        <PreferenceCategory
+            android:key="search_result_types"
+            android:title="@string/home_pref_search_pref_category_result_types">
+            <SwitchPreference
+                android:key="pref_searchResultShortcuts"
+                android:title="@string/home_pref_search_pref_result_shortcuts_title"
+                android:summary="@string/home_pref_search_pref_result_shortcuts_desc"
+                android:defaultValue="true"
+                android:persistent="true" />
+            <SwitchPreference
+                android:key="pref_searchResultPeople"
+                android:title="@string/search_pref_result_people_title"
+                android:summary="@string/home_pref_search_pref_result_people_desc"
+                android:defaultValue="true"
+                android:persistent="true" />
+            <SwitchPreference
+                android:key="pref_searchResultSettingsEntry"
+                android:title="@string/home_pref_search_pref_result_settings_title"
+                android:defaultValue="true"
+                android:persistent="true" />
+            <SwitchPreference
+                android:key="pref_searchResultStartPageSuggestion"
+                android:title="@string/home_pref_search_pref_result_websuggest_title"
+                android:defaultValue="true"
+                android:persistent="true" />
+            <SwitchPreference
+                android:key="pref_searchResultRecentSuggestion"
+                android:title="@string/home_pref_search_pref_result_on_device_results_title"
+                android:summary="@string/home_pref_search_pref_result_on_device_results_desc"
+                android:defaultValue="true"
+                android:persistent="true" />
+        </PreferenceCategory>
+    </androidx.preference.PreferenceScreen>
+
+    <Preference
+        android:key="pref_hidden_apps"
+        android:title="@string/home_pref_hidden_apps_title"
+        android:summary="@string/home_pref_hidden_apps_desc"
+        android:persistent="false" />
+
+    <SwitchPreference
+        android:key="pref_allowRotation"
+        android:title="@string/allow_rotation_title"
+        android:summary="@string/allow_rotation_desc"
+        android:defaultValue="false"
+        android:persistent="true"
+        launcher:logIdOn="615"
+        launcher:logIdOff="616" />
+
+    <Preference
+        android:key="pref_about"
+        android:title="@string/about_title"
+        android:summary="@string/about_pref_summary"
+        android:persistent="false" />
+</androidx.preference.PreferenceScreen>
