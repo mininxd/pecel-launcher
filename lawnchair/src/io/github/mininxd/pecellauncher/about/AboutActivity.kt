@@ -108,6 +108,12 @@ private fun AboutScreen(showLicenses: Boolean, onBack: () -> Unit) {
 
 @Composable
 private fun AboutContent(context: Context, padding: PaddingValues) {
+    val contributors = remember {
+        context.resources.getStringArray(R.array.about_contributors).map { entry ->
+            val parts = entry.split('|')
+            Triple(parts[0], parts.getOrNull(1)?.removePrefix("https://"), parts.getOrNull(1))
+        }
+    }
     LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxWidth()) {
         item {
             Column(
@@ -135,12 +141,6 @@ private fun AboutContent(context: Context, padding: PaddingValues) {
         }
         item { AboutRow(title = stringResource(R.string.about_package), summary = context.packageName) }
         item { CategoryHeader(stringResource(R.string.about_category_contributors)) }
-        val contributors = remember {
-            context.resources.getStringArray(R.array.about_contributors).map { entry ->
-                val parts = entry.split('|')
-                Triple(parts[0], parts.getOrNull(1)?.removePrefix("https://"), parts.getOrNull(1))
-            }
-        }
         items(contributors.size) { index ->
             val (name, display, link) = contributors[index]
             AboutRow(title = name, summary = display) { link?.let { openUrl(context, it) } }
