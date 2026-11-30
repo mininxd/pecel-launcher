@@ -148,6 +148,7 @@ class PecelLauncher : QuickstepLauncher() {
 
     private lateinit var colorScheme: ColorScheme
     private var hasBackGesture = false
+    private var lastMissingAppsReloadAt = 0L
 
     val gestureController by unsafeLazy { GestureController(this) }
 
@@ -464,22 +465,35 @@ class PecelLauncher : QuickstepLauncher() {
      * from the app drawer, reload the model.
      */
     private fun reloadAppsIfMissing() {
+        // Do not interrupt the initial load; only verify once the model is ready.
+        val model = com.android.launcher3.LauncherAppState.getInstance(this).model
+        if (!model.isModelLoaded) return
         val store = appsView?.appsStore ?: return
         val apps = store.apps
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-            val user = android.os.Process.myUserHandle()
             val launcherApps = getSystemService(android.content.pm.LauncherApps::class.java) ?: return@launch
+            val userManager = getSystemService(android.os.UserManager::class.java) ?: return@launch
             val filter = com.android.launcher3.AppFilter(this@PecelLauncher)
-            val expected = runCatching { launcherApps.getActivityList(null, user) }.getOrNull() ?: return@launch
-            val shown = apps.filter { it.user == user }.map { it.componentName }.toSet()
-            val missing = expected.any { info ->
-                filter.shouldShowInAllApps(info.componentName) && info.componentName !in shown
-            }
-            if (missing && shown.isNotEmpty()) {
-                android.util.Log.i("PecelLauncher", "App drawer is missing installed apps, reloading")
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    com.android.launcher3.LauncherAppState.getInstance(this@PecelLauncher).model.forceReload()
+            // Check every profile (personal, work, private, clone), not just the
+            // personal one: apps belonging to other profiles were never verified.
+            val missing = userManager.userProfiles.any { user ->
+                val expected = runCatching { launcherApps.getActivityList(null, user) }
+                    .getOrNull() ?: return@any false
+                val shown = apps.filter { it.user == user }.map { it.componentName }.toSet()
+                expected.any { info ->
+                    filter.shouldShowInAllApps(info.componentName) && info.componentName !in shown
                 }
+            }
+            if (!missing) return@launch
+            // A component that LauncherApps lists but the drawer deliberately never
+            // shows would otherwise reload the model on every resume. Reload at most
+            // once per interval instead.
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - lastMissingAppsReloadAt < MISSING_APPS_RELOAD_INTERVAL_MS) return@launch
+            lastMissingAppsReloadAt = now
+            android.util.Log.i("PecelLauncher", "App drawer is missing installed apps, reloading")
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                model.forceReload()
             }
         }
     }
@@ -521,6 +535,7 @@ class PecelLauncher : QuickstepLauncher() {
     }
 
     companion object {
+        private const val MISSING_APPS_RELOAD_INTERVAL_MS = 5 * 60 * 1000L
         private const val FLAG_RECREATE = 1 shl 0
         private const val FLAG_RESTART = 1 shl 1
 

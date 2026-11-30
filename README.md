@@ -33,10 +33,9 @@ pecel launcher keeps things as simple as the stock Pixel home screen. There is n
 settings app, no icon packs and no gesture editor: what you see is what you get.
 
 ### Home screen
-- **At a Glance** at the top of the home screen. When the Google app is installed, its At a
-  Glance widget is used (Android asks once for permission to show it). Otherwise the built-in
-  row shows the date, local weather (Open-Meteo, no account or API key), charging status, low
-  battery and now playing music.
+- **At a Glance** at the top of the home screen. The built-in row shows the date, local
+  weather (Open-Meteo, no account or API key), charging status, low battery and now playing
+  music, and is set up in *Home settings → At a Glance*.
 - **Search bar** in the dock that opens on-device search.
 - Pixel style grid, page dots, widgets with rounded corners and the Material You long-press
   menu with **Wallpaper & style**, **Widgets** and **Home settings**.

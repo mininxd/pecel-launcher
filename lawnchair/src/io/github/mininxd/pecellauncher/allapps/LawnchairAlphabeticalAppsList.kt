@@ -43,9 +43,12 @@ class LawnchairAlphabeticalAppsList<T>(
 
     override fun updateItemFilter(itemFilter: Predicate<ItemInfo>?) {
         mItemFilter = Predicate { info ->
-            require(info is AppInfo) { "`info` must be an instance of `AppInfo`." }
-            val componentKey = info.toComponentKey().toString()
-            (itemFilter?.test(info) != false) && !hiddenApps.contains(componentKey)
+            // Never throw here: this predicate runs inside the app-list update stream,
+            // so an exception would abort the update and leave the drawer incomplete.
+            // Only AppInfo items can be hidden; anything else follows the caller's filter.
+            val passesCallerFilter = itemFilter?.test(info) != false
+            val isHidden = info is AppInfo && hiddenApps.contains(info.toComponentKey().toString())
+            passesCallerFilter && !isHidden
         }
         onAppsUpdated()
     }
