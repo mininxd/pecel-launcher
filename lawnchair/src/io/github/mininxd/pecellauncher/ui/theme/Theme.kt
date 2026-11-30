@@ -51,11 +51,16 @@ fun LawnchairTheme(
     content: @Composable () -> Unit,
 ) {
     val colorScheme = getColorScheme(darkTheme = darkTheme)
+    // Material 3 Expressive is the single design system for every Compose surface in the
+    // app: the material3 components themselves carry the expressive design (shapes,
+    // typography, motion), themed here with the launcher's dynamic color scheme.
+    // Note: MaterialExpressiveTheme/MotionScheme are internal in the material3 version
+    // pinned by the Compose BOM, so the expressive look comes from the components.
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        content = content,
         shapes = Shapes,
+        content = content,
     )
 }
 

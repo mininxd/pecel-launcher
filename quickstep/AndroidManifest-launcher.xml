@@ -68,12 +68,30 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.MONKEY"/>
                 <category android:name="android.intent.category.LAUNCHER_APP" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- The LAUNCHER category intentionally lives only on LauncherIconAlias
+                     (declared below) so the icon can be hidden. -->
             </intent-filter>
             <meta-data
                 android:name="com.android.launcher3.grid.control"
                 android:value="${applicationId}.grid_control" />
         </activity>
+
+        <!-- The launcher's app-drawer/home-screen icon. The LAUNCHER category lives only
+             here so the "Hide launcher icon" setting can disable this alias (and with it
+             the icon) without ever affecting the HOME role of PecelLauncher itself. -->
+        <activity-alias
+            android:name="io.github.mininxd.pecellauncher.LauncherIconAlias"
+            android:targetActivity="io.github.mininxd.pecellauncher.PecelLauncher"
+            android:icon="@mipmap/ic_launcher_home"
+            android:roundIcon="@mipmap/ic_launcher_home_round"
+            android:label="@string/derived_app_name"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
     </application>
 </manifest>

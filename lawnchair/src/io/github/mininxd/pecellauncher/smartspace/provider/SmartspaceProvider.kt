@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.Context
 import io.github.mininxd.pecellauncher.smartspace.model.SmartspaceAction
 import io.github.mininxd.pecellauncher.smartspace.model.SmartspaceTarget
-import io.github.mininxd.pecellauncher.settings.HomeSettingsBinder
+import io.github.mininxd.pecellauncher.settings.SettingsNavigation
 import io.github.mininxd.pecellauncher.util.dropWhileBusy
 import com.android.launcher3.R
 import com.android.launcher3.util.MainThreadInitializedObject
@@ -49,7 +49,7 @@ class SmartspaceProvider private constructor(context: Context) : SafeCloseable {
         headerAction = SmartspaceAction(
             id = "smartspaceSetupAction",
             title = context.getString(R.string.smartspace_requires_setup),
-            intent = HomeSettingsBinder.createIntent(context, HomeSettingsBinder.SCREEN_SMARTSPACE),
+            intent = SettingsNavigation.createIntent(context, SettingsNavigation.SCREEN_SMARTSPACE),
         ),
         score = -1f,
         featureType = SmartspaceTarget.FeatureType.FEATURE_TIPS,

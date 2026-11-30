@@ -6,7 +6,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import androidx.core.view.ViewCompat
 import io.github.mininxd.pecellauncher.search.adapter.SearchTargetCompat
-import io.github.mininxd.pecellauncher.settings.HomeSettingsBinder
+import io.github.mininxd.pecellauncher.settings.SettingsNavigation
 import com.android.launcher3.R
 
 class SearchResultSearchSettings(context: Context, attrs: AttributeSet?) :
@@ -19,7 +19,7 @@ class SearchResultSearchSettings(context: Context, attrs: AttributeSet?) :
         super.onFinishInflate()
         iconButton = ViewCompat.requireViewById(this, R.id.search_settings)
         iconButton.setOnClickListener {
-            context.startActivity(HomeSettingsBinder.createIntent(context, HomeSettingsBinder.SCREEN_SEARCH))
+            context.startActivity(SettingsNavigation.createIntent(context, SettingsNavigation.SCREEN_SEARCH))
         }
     }
 
