@@ -18,6 +18,8 @@ package io.github.mininxd.pecellauncher.settings
 
 import android.Manifest
 import android.app.Activity
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -104,6 +106,13 @@ object HomeSettingsBinder {
             "pref_drawer_icon_size" -> bindIconSize(preference, prefs.drawerIconSizeFactor)
             "pref_suggestions_all_apps" -> bindSwitch(preference, prefs.showSuggestedAppsInDrawer)
             "pref_search_show_keyboard" -> bindSwitch(preference, prefs.autoShowKeyboardInDrawer)
+            "pref_hide_launcher_icon" -> (preference as? TwoStatePreference)?.let { switch ->
+                switch.isChecked = !isLauncherIconVisible(activity)
+                switch.setOnPreferenceChangeListener { _, newValue ->
+                    setLauncherIconVisible(activity, !(newValue as Boolean))
+                    true
+                }
+            }
             "pref_hidden_apps" -> preference.intent = Intent(activity, HiddenAppsActivity::class.java)
             "pref_about" -> preference.intent =
                 Intent(activity, io.github.mininxd.pecellauncher.about.AboutActivity::class.java)
@@ -134,6 +143,29 @@ object HomeSettingsBinder {
             store.setBlocking((newValue as Int) / 100f)
             true
         }
+    }
+
+    // The launcher icon lives on LauncherIconAlias (MAIN + LAUNCHER only); PecelLauncher
+    // itself keeps the HOME category, so toggling the alias never affects the home role.
+    private fun launcherIconAlias(context: Context) = ComponentName(
+        context.packageName,
+        "io.github.mininxd.pecellauncher.LauncherIconAlias",
+    )
+
+    private fun isLauncherIconVisible(context: Context): Boolean =
+        context.packageManager.getComponentEnabledSetting(launcherIconAlias(context)) !=
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+
+    private fun setLauncherIconVisible(context: Context, visible: Boolean) {
+        context.packageManager.setComponentEnabledSetting(
+            launcherIconAlias(context),
+            if (visible) {
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            } else {
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+            },
+            PackageManager.DONT_KILL_APP,
+        )
     }
 
     private fun bindSwitch(

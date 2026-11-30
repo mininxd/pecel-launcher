@@ -39,4 +39,6 @@
     <string name="home_pref_add_icons_title">Add app icons to home screen</string>
     <string name="home_pref_hidden_apps_title">Hidden apps</string>
     <string name="home_pref_hidden_apps_desc">Hide apps from your app list and search</string>
+    <string name="hide_launcher_icon_title">Hide launcher icon</string>
+    <string name="hide_launcher_icon_summary">Remove the Pecel Launcher icon from other launchers\' app lists. Pecel keeps working as your home app, and you can bring the icon back here in Home settings.</string>
 </resources>

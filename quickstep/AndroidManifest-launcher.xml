@@ -68,7 +68,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.MONKEY"/>
                 <category android:name="android.intent.category.LAUNCHER_APP" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- The LAUNCHER category intentionally lives only on LauncherIconAlias
+                     (lawnchair/AndroidManifest.xml) so the icon can be hidden. -->
             </intent-filter>
             <meta-data
                 android:name="com.android.launcher3.grid.control"

@@ -122,5 +122,23 @@
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
+
+        <!-- App icon shown in other launchers' app lists. The LAUNCHER category lives only
+             on this alias (not on PecelLauncher itself, which keeps HOME), so the
+             "Hide launcher icon" setting can disable the alias without ever affecting
+             this app's role as the home launcher. -->
+        <activity-alias
+            android:name="io.github.mininxd.pecellauncher.LauncherIconAlias"
+            android:targetActivity="io.github.mininxd.pecellauncher.PecelLauncher"
+            android:icon="@mipmap/ic_launcher_home"
+            android:roundIcon="@mipmap/ic_launcher_home_round"
+            android:label="@string/derived_app_name"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 </application>
 </manifest>

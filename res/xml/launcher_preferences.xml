@@ -106,6 +106,13 @@
         launcher:logIdOn="613"
         launcher:logIdOff="614" />
 
+    <SwitchPreference
+        android:key="pref_hide_launcher_icon"
+        android:title="@string/hide_launcher_icon_title"
+        android:summary="@string/hide_launcher_icon_summary"
+        android:defaultValue="false"
+        android:persistent="false" />
+
     <androidx.preference.PreferenceScreen
         android:key="pref_suggestions"
         android:title="@string/suggestion_pref_screen_title"
