@@ -2,6 +2,6 @@
 <!-- pecel launcher app icon. Copyright 2026 mininxd. Licensed under the Apache License, Version 2.0. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_home_background" />
-    <foreground android:drawable="@drawable/ic_launcher_home_foreground" />
+    <foreground android:drawable="@drawable/ic_launcher_home_foreground_padded" />
     <monochrome android:drawable="@drawable/ic_launcher_home_monochrome" />
 </adaptive-icon>

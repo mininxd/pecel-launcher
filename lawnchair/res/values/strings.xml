@@ -143,6 +143,7 @@
     <string name="my_folder_label">My folder</string>
 
     <!-- A11y description -->
+    <string name="accessibility_service_label">pecel launcher</string>
     <string name="accessibility_service_description">To perform certain actions (such as locking your phone) when performing a gesture, pecel launcher requires accessibility access.\n\npecel launcher doesn\'t watch any user action, though the privilege to do so is required for all accessibility services. pecel launcher discards any event sent by the system.\n\nIn order to lock your phone, or to open the Recents screen, pecel launcher uses the performGlobalAction Accessibility service.</string>
 
     <string name="iconPackPackageDefault" translatable="false">""</string>

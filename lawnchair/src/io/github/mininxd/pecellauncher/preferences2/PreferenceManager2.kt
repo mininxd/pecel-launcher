@@ -672,7 +672,7 @@ class PreferenceManager2 private constructor(private val context: Context) :
 
     val doubleTapGestureHandler = serializablePreference<GestureHandlerConfig>(
         key = stringPreferencesKey("double_tap_gesture_handler"),
-        defaultValue = GestureHandlerConfig.NoOp,
+        defaultValue = GestureHandlerConfig.Sleep,
     )
 
     val swipeUpGestureHandler = serializablePreference<GestureHandlerConfig>(
