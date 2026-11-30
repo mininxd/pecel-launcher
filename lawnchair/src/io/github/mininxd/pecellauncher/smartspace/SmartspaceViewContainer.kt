@@ -11,7 +11,7 @@ import android.widget.FrameLayout
 import io.github.mininxd.pecellauncher.PecelLauncher
 import io.github.mininxd.pecellauncher.launcher
 import io.github.mininxd.pecellauncher.launcherNullable
-import io.github.mininxd.pecellauncher.settings.HomeSettingsBinder
+import io.github.mininxd.pecellauncher.settings.SettingsNavigation
 import com.android.launcher3.CheckLongPressHelper
 import com.android.launcher3.R
 import com.android.launcher3.logging.StatsLogManager
@@ -56,7 +56,7 @@ class SmartspaceViewContainer @JvmOverloads constructor(
         R.drawable.ic_setting,
         StatsLogManager.LauncherEvent.IGNORE,
     ) {
-        context.startActivity(HomeSettingsBinder.createIntent(context, HomeSettingsBinder.SCREEN_SMARTSPACE))
+        context.startActivity(SettingsNavigation.createIntent(context, SettingsNavigation.SCREEN_SMARTSPACE))
         true
     }
 

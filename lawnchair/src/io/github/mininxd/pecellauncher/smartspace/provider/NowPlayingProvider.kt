@@ -8,7 +8,7 @@ import io.github.mininxd.pecellauncher.getAppName
 import io.github.mininxd.pecellauncher.smartspace.model.SmartspaceAction
 import io.github.mininxd.pecellauncher.smartspace.model.SmartspaceScores
 import io.github.mininxd.pecellauncher.smartspace.model.SmartspaceTarget
-import io.github.mininxd.pecellauncher.settings.HomeSettingsBinder
+import io.github.mininxd.pecellauncher.settings.SettingsNavigation
 import io.github.mininxd.pecellauncher.ui.preferences.components.isNotificationServiceEnabled
 import io.github.mininxd.pecellauncher.ui.preferences.components.notificationDotsEnabled
 import com.android.launcher3.R
@@ -65,7 +65,7 @@ class NowPlayingProvider(context: Context) :
         notificationDotsEnabled(context = context).first().not()
 
     override suspend fun startSetup(activity: Activity) {
-        val intent = HomeSettingsBinder.createIntent(activity)
+        val intent = SettingsNavigation.createIntent(activity)
         val message = activity.getString(
             R.string.event_provider_missing_notification_dots,
             activity.getString(providerName),

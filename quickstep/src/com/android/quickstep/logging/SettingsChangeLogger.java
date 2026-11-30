@@ -101,36 +101,9 @@ public class SettingsChangeLogger implements
     }
 
     private static ArrayMap<String, LoggablePref> loadPrefKeys(Context context) {
-        XmlPullParser parser = context.getResources().getXml(R.xml.launcher_preferences);
-        ArrayMap<String, LoggablePref> result = new ArrayMap<>();
-
-        try {
-            AutoInstallsLayout.beginDocument(parser, ROOT_TAG);
-            final int depth = parser.getDepth();
-            int type;
-            while (((type = parser.next()) != XmlPullParser.END_TAG
-                    || parser.getDepth() > depth) && type != XmlPullParser.END_DOCUMENT) {
-                if (type != XmlPullParser.START_TAG) {
-                    continue;
-                }
-                if (BOOLEAN_PREF.equals(parser.getName())) {
-                    TypedArray a = context.obtainStyledAttributes(
-                            Xml.asAttributeSet(parser), R.styleable.LoggablePref);
-                    String key = a.getString(R.styleable.LoggablePref_android_key);
-                    LoggablePref pref = new LoggablePref();
-                    pref.defaultValue =
-                            a.getBoolean(R.styleable.LoggablePref_android_defaultValue, true);
-                    pref.eventIdOn = a.getInt(R.styleable.LoggablePref_logIdOn, 0);
-                    pref.eventIdOff = a.getInt(R.styleable.LoggablePref_logIdOff, 0);
-                    if (pref.eventIdOff > 0 && pref.eventIdOn > 0) {
-                        result.put(key, pref);
-                    }
-                }
-            }
-        } catch (XmlPullParserException | IOException e) {
-            Log.e(TAG, "Error parsing preference xml", e);
-        }
-        return result;
+        // Home settings are Compose-based (Material 3 Expressive); there is no
+        // launcher_preferences.xml to scan for loggable prefs anymore.
+        return new ArrayMap<>();
     }
 
     private void onNotificationDotsChanged(boolean isDotsEnabled) {
