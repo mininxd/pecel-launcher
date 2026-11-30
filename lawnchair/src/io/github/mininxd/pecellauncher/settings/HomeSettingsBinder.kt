@@ -22,8 +22,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.preference.Preference
+import androidx.preference.SeekBarPreference
 import androidx.preference.TwoStatePreference
+import io.github.mininxd.pecellauncher.gestures.config.GestureHandlerConfig
 import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2
+import kotlin.math.roundToInt
 import io.github.mininxd.pecellauncher.ui.preferences.components.isNotificationServiceEnabled
 import com.android.launcher3.notification.NotificationListener
 import com.patrykmichalik.opto.core.firstBlocking
@@ -55,8 +58,19 @@ object HomeSettingsBinder {
     fun bind(activity: Activity, preference: Preference): Boolean {
         val prefs = PreferenceManager2.getInstance(activity)
         when (preference.key) {
-            "pref_smartspace_weather" -> bindSwitch(preference, prefs.smartspaceWeather) { enabled ->
-                if (enabled && activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) !=
+            "pref_smartspace_weather" -> {
+                bindSwitch(preference, prefs.smartspaceWeather) { enabled ->
+                    if (enabled && activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) !=
+                        PackageManager.PERMISSION_GRANTED
+                    ) {
+                        activity.requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), 4211)
+                    }
+                }
+                // The At a Glance "Tap to set up" card lands on this screen: if weather is
+                // already on but the location permission is still missing, ask for it right
+                // away instead of leaving the user at a dead end.
+                if (prefs.smartspaceWeather.firstBlocking() &&
+                    activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) !=
                     PackageManager.PERMISSION_GRANTED
                 ) {
                     activity.requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), 4211)
@@ -74,6 +88,20 @@ object HomeSettingsBinder {
                     )
                 }
             }
+            "pref_double_tap_lock" -> bindGestureSwitch(
+                preference,
+                prefs.doubleTapGestureHandler,
+                GestureHandlerConfig.Sleep,
+            )
+            "pref_swipe_down_notifications" -> bindGestureSwitch(
+                preference,
+                prefs.swipeDownGestureHandler,
+                GestureHandlerConfig.OpenNotifications,
+            )
+            "pref_home_icon_labels" -> bindSwitch(preference, prefs.showIconLabelsOnHomeScreen)
+            "pref_drawer_icon_labels" -> bindSwitch(preference, prefs.showIconLabelsInDrawer)
+            "pref_home_icon_size" -> bindIconSize(preference, prefs.homeIconSizeFactor)
+            "pref_drawer_icon_size" -> bindIconSize(preference, prefs.drawerIconSizeFactor)
             "pref_suggestions_all_apps" -> bindSwitch(preference, prefs.showSuggestedAppsInDrawer)
             "pref_search_show_keyboard" -> bindSwitch(preference, prefs.autoShowKeyboardInDrawer)
             "pref_hidden_apps" -> preference.intent = Intent(activity, HiddenAppsActivity::class.java)
@@ -81,6 +109,31 @@ object HomeSettingsBinder {
                 Intent(activity, io.github.mininxd.pecellauncher.about.AboutActivity::class.java)
         }
         return true
+    }
+
+    private fun bindGestureSwitch(
+        preference: Preference,
+        store: OptoPreference<GestureHandlerConfig, String, *>,
+        onConfig: GestureHandlerConfig,
+    ) {
+        val twoState = preference as? TwoStatePreference ?: return
+        twoState.isChecked = store.firstBlocking() == onConfig
+        twoState.setOnPreferenceChangeListener { _, newValue ->
+            store.setBlocking(if (newValue as Boolean) onConfig else GestureHandlerConfig.NoOp)
+            true
+        }
+    }
+
+    private fun bindIconSize(
+        preference: Preference,
+        store: OptoPreference<Float, Float, *>,
+    ) {
+        val seekBar = preference as? SeekBarPreference ?: return
+        seekBar.value = (store.firstBlocking() * 100).roundToInt()
+        seekBar.setOnPreferenceChangeListener { _, newValue ->
+            store.setBlocking((newValue as Int) / 100f)
+            true
+        }
     }
 
     private fun bindSwitch(

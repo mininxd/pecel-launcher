@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Padded foreground for the pecel launcher app icon. The raw artwork fills ~74% of the
+     adaptive-icon canvas and spills out of the 66% safe zone, so masked icons looked
+     oversized and slightly off-center. A 10% inset shrinks it into the safe zone so the
+     logo sits centered with a little breathing room on every mask shape. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_launcher_home_foreground"
+    android:inset="10%" />

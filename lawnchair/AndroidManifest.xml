@@ -94,5 +94,33 @@
             android:theme="@style/HomeSettings.Theme"
             android:exported="false"
             android:autoRemoveFromRecents="true" />
+
+        <!-- Lets the double-tap gesture lock the screen (GLOBAL_ACTION_LOCK_SCREEN). -->
+        <service
+            android:name="io.github.mininxd.pecellauncher.LawnchairAccessibilityService"
+            android:exported="false"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Fallback for double-tap to lock when the accessibility service is not enabled. -->
+        <receiver
+            android:name="io.github.mininxd.pecellauncher.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin"
+            android:exported="false"
+            android:label="@string/dt2s_admin_hint_title"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/sleep_device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
 </application>
 </manifest>

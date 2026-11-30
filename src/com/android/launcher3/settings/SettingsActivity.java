@@ -82,6 +82,24 @@ public class SettingsActivity extends FragmentActivity
     public static final String SAVE_HIGHLIGHTED_KEY = "android:preference_highlighted";
 
     @Override
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions,
+            int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        // Request code 4211 is the At a Glance weather location request (HomeSettingsBinder).
+        // The smartspace data flows stop after reporting "setup required", so restart them
+        // once the permission lands; otherwise the weather would never appear.
+        if (requestCode == 4211 && grantResults.length > 0
+                && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            io.github.mininxd.pecellauncher.smartspace.provider.SmartspaceProvider provider =
+                    io.github.mininxd.pecellauncher.smartspace.provider.SmartspaceProvider
+                            .INSTANCE.get(this);
+            provider.getDataSources().forEach(
+                    io.github.mininxd.pecellauncher.smartspace.provider.SmartspaceDataSource
+                            ::restart);
+        }
+    }
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.settings_activity);

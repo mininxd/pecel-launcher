@@ -219,7 +219,7 @@ class OpenMeteoWeatherProvider(context: Context) :
             "{\"current\":{\"temperature_2m\":29.4,\"weather_code\":2,\"is_day\":1}}"
         private const val REQUEST_CODE = 4210
         private const val REFRESH_INTERVAL_MS = 30 * 60 * 1000L
-        private const val RETRY_INTERVAL_MS = 5 * 60 * 1000L
+        private const val RETRY_INTERVAL_MS = 60 * 1000L
         private const val PERMISSION_WAIT_MS = 60 * 1000L
         private const val LOCATION_TIMEOUT_MS = 30 * 1000L
 

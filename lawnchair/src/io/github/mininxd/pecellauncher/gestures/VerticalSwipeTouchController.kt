@@ -4,6 +4,7 @@ import android.graphics.PointF
 import android.view.MotionEvent
 import androidx.lifecycle.lifecycleScope
 import io.github.mininxd.pecellauncher.PecelLauncher
+import io.github.mininxd.pecellauncher.gestures.config.GestureHandlerConfig
 import io.github.mininxd.pecellauncher.preferences2.PreferenceManager2
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.LauncherState
@@ -40,7 +41,9 @@ class VerticalSwipeTouchController(
                 .onEach { overrideSwipeUp = it != prefs.swipeUpGestureHandler.defaultValue }
                 .launchIn(this)
             prefs.swipeDownGestureHandler.get()
-                .onEach { overrideSwipeDown = it != prefs.swipeDownGestureHandler.defaultValue }
+                // The default swipe-down action (open notifications) is not handled natively
+                // by the workspace, so the gesture must stay active whenever a handler is set.
+                .onEach { overrideSwipeDown = it != GestureHandlerConfig.NoOp }
                 .launchIn(this)
         }
     }
